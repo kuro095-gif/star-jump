@@ -107,6 +107,8 @@
 #sj-review .desk{display:none!important}
 }
 
+#sj-review .rp .toast .text{color:#f3f7ff}
+#sj-review .list button:disabled{opacity:.45}
 body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at top,#23205a,#090925 78%);color-scheme:light;overflow-x:hidden}
 #sj-review{width:min(100vw,177.7dvh,1500px);user-select:none;-webkit-user-select:none;touch-action:manipulation}
 #sj-review button,#sj-review select{cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -334,9 +336,9 @@ modal('게임 설정','<div class="grid settings">'+row(btn('music','배경음�
 }
 const activeBank=()=>pool().filter(q=>q.s===sub&&(topic===3||topic===q.t))
 function start(which){
+const list=which==='review'?pool().filter(q=>focused(q)||wrong(q)):activeBank()
+if(!list.length)return info(which==='review'?'복습 완료!':'문제가 없어요',which==='review'?'지금 복습할 문제가 없어. 다른 월드로 가 볼까?':'다른 주제를 골라 봐.')
 mode=which
-const list=mode==='review'?pool().filter(q=>focused(q)||wrong(q)):activeBank()
-if(!list.length)return info(mode==='review'?'복습 완료!':'문제가 없어요',mode==='review'?'지금 복습할 문제가 없어. 다른 월드로 가 볼까?':'다른 주제를 골라 봐.')
 let review=shuffle(list.filter(q=>focused(q)||wrong(q))).sort((a,b)=>Number(focused(b))-Number(focused(a))||(data.history[b.id]?.errors||0)-(data.history[a.id]?.errors||0))
 let fresh=shuffle(list.filter(q=>!data.history[q.id])),old=shuffle(list.filter(q=>data.history[q.id]&&!wrong(q)))
 let picked=[],n=mode==='review'?Math.min(list.length,5):5
@@ -346,6 +348,7 @@ let q=src.find(q=>!picked.includes(q))||shuffle(list).find(q=>!picked.includes(q
 picked.push(q)
 }
 round={list:picked,i:0,hp:3,correct:0,first:true,gain:0,chain:0,busy:false,errors:[],inv:0,retake:false,shield:0}
+if(data.protect){round.shield=1;data.protect=false}if(data.boost){round.inv=4;data.boost=false}
 if(mode==='review')sub=picked[0].s
 if(mode==='boss'||mode==='review')ask();else route()
 }
@@ -457,9 +460,11 @@ modal('다시 해 보자!',esc(q.h)+'<br><strong class="flag">'+esc(q.q)+'　→
 }
 r.busy=true;r.chain++;let bonus=2
 if(r.chain>=3)bonus=4
-if(r.chain===5)r.shield++
+if(r.chain===5){r.shield++;r.hp=3}
 if(r.chain>=3)r.inv=3
 data.combo=(data.combo||0)+1
+if(data.combo===5||data.combo%10===5)data.protect=true
+if(data.combo%10===7)data.boost=true
 if(data.combo%10===0)bonus+=15
 earn(bonus);save();fx('ok')
 const b=isBoss()
@@ -501,7 +506,7 @@ const sum=(k,i)=>days.reduce((v,d)=>v+(i===undefined?d[k]||0:d[k]?.[i]||0),0),pc
 const err={};for(let d of days)for(let [id,count] of Object.entries(d.errors||{}))err[id]=(err[id]||0)+count
 const most=Object.keys(err).sort((a,b)=>err[b]-err[a]).slice(0,10)
 let out='<div class="rp"><div class="rt">'+row(go(1,ic('home')+' 메뉴')+'<strong>학습 리포트</strong>')+'<div class="tabs">'+['오늘','7일','30일','관리'].map((s,i)=>btn('tab'+i,s,i===tab?'current':'')).join('')+'</div></div>'
-if(tab===3)return out+'<section style="margin-top:2cqw"><h3>학습 범위와 설정</h3><div>'+subs.map((s,i)=>'<label><input type="checkbox" data-set="subjects" value="'+i+'" '+(data.subjects[i]?'checked':'')+'> '+s+'</label>').join('')+'</div><div>'+names[0].map((s,i)=>'<label><input type="checkbox" data-set="active" value="'+i+'" '+(data.active[i]?'checked':'')+'> '+s+'</label>').join('')+'</div><label>하루 권장 시간 <input id="limit" type="number" min="1" max="120" value="'+data.limit+'" style="width:5em"> 분</label>'+btn('limit','저장')+' '+btn('newpin','PIN 변경')+'<br><small>이 브라우저에만 기록됩니다. PIN은 메뉴 열람용입니다.</small></section><section><h3>문제은행 · '+bank.length+'문제</h3><div id="syncNote">'+esc(notice||data.source)+'</div><small>관리용 시트에서 문제만 공유하세요. 학습 기록은 전송하지 않습니다.</small><div class="drow"><input id="sheet" placeholder="공개 Google 시트 링크" value="'+esc(data.sheet)+'" style="width:56%">'+btn('sync','불러오기')+btn('builtin','기본으로')+'</div><label>문제표 CSV 가져오기 <input type="file" accept=".csv,text/csv" id="csv"></label></section><section><h3>학습 기록 이동</h3>'+btn('export','백업 저장')+' <label>다른 기기에서 복원 <input id="restore" type="file" accept=".json"></label><br><small>백업에는 학습 기록이 들어 있습니다. 개인 기기에 보관하세요.</small></section></div>'
+if(tab===3)return out+'<section style="margin-top:2cqw"><h3>학습 범위와 설정</h3><div>'+subs.map((s,i)=>'<label><input type="checkbox" data-set="subjects" value="'+i+'" '+(data.subjects[i]?'checked':'')+'> '+s+'</label>').join('')+'</div><div>'+names[0].map((s,i)=>'<label><input type="checkbox" data-set="active" value="'+i+'" '+(data.active[i]?'checked':'')+'> '+s+'</label>').join('')+'</div><label>별명 <input id="nickname" maxlength="5" style="width:7em" placeholder="별고양이" value="'+esc(data.name)+'"></label><label>하루 권장 시간 <input id="limit" type="number" min="1" max="120" value="'+data.limit+'" style="width:5em"> 분</label>'+btn('limit','저장')+' '+btn('newpin',data.pin?'PIN 변경':'PIN 설정')+'<br><small>이 브라우저에만 기록됩니다. PIN은 메뉴 열람용입니다.</small></section><section><h3>문제은행 · '+bank.length+'문제</h3><div id="syncNote">'+esc(notice||data.source)+'</div><p>비공개 문제표에서 파일 → 다운로드 → CSV를 선택해 주세요. 선택한 파일은 이 브라우저에서만 읽습니다.</p><label>문제표 CSV 불러오기 <input type="file" accept=".csv,text/csv" id="csv"></label><div class="drow">'+btn('sample','기본 CSV 저장')+btn('builtin','기본 문제로 되돌리기')+'</div></section><section><h3>학습 기록 이동</h3>'+btn('export','백업 저장')+' <label>다른 기기에서 복원 <input id="restore" type="file" accept=".json"></label><br><small>백업에는 학습 기록이 들어 있습니다. 개인 기기에 보관하세요.</small></section></div>'
 let minutes=n=>Math.floor(n/60)+'분 '+n%60+'초'
 out+='<div class="numbers">'+[['게임 시간',minutes(sum('time'))],['푼 문제',sum('tries')+'문제'],['정답률',pct(sum('correct'),sum('tries'))],['새로 익힌 문제',sum('mastered')+'문제']].map(([s,v])=>'<section>'+s+'<strong>'+v+'</strong></section>').join('')+'</div><div class="details"><section><h3>교과별 정답률</h3>'+subs.map((s,i)=>{let n=sum('right',i),d=sum('counts',i);return '<div class="drow">'+s+' <small>'+n+'/'+d+'</small><div class="track"><i style="width:'+(d?n/d*100:0)+'%;background:'+['#178cb5','#cd5997','#e09922','#705ade'][i]+'"></i></div><b>'+pct(n,d)+'</b></div>'}).join('')+'<small>조작 실수 '+sum('collisions')+'회는 오답에서 제외했어요.</small></section><section><h3>다시 풀어 볼 문제</h3>'+(most.map((id,i)=>{let [s,t,q,a]=id.split('|');return '<div class="drow"><span>'+esc(q)+' → '+esc(a)+'</span><small>'+err[id]+'회</small>'+btn('focus'+i,focused({id})?'✓ 복습 중':'복습 추가')+'</div>'}).join('')||'아직 오답이 없어요.')+'</section></div>'
 out+='<div class="rt"><small>문제 풀이 '+minutes(sum('think'))+'　·　평균 '+(sum('tries')?(sum('think')/sum('tries')).toFixed(1)+'초':'—')+'　·　완주 '+sum('wins')+'회</small>'+btn('download','리포트 저장')+'</div>'
@@ -539,30 +544,23 @@ else f+=c
 }
 if(f||r.length)rows.push([...r,f.trim()])
 if(quoted||!rows[0]||!rows[0].includes('정답'))throw Error()
+if(rows[0].slice(0,8).join(',')!=='사용 여부,교과,주제,문제,정답,오답,힌트,영어 음성')throw Error()
 let raw=rows.slice(1).filter(r=>/^(사용|true|1|예|on)$/i.test(r[0])).map(([,s,t,q,a,b,h='',voice=''])=>{
 s=subs.indexOf(s);t=names[s]?.indexOf(t)
 if(s<0||!(t>=0)||!q||!a||!b||a===b||q.length>32||Math.max(a.length,b.length)>9||h.length>100||voice.length>32||[q,a].join('').includes('|'))throw Error()
 if(s===0&&!/^(?:\d{1,3}\s*[+−-]\s*\d{1,3}|\d{1,2}\s*[×x*]\s*\d)$/.test(q))throw Error()
+if(s===0){
+const parts=q.match(/^(\d+)\s*([+−×x*-])\s*(\d+)$/),x=Number(parts[1]),y=Number(parts[3]),op=parts[2]
+const mult='×x*'.includes(op),result=mult?x*y:op==='+'?x+y:x-y
+if(result!==Number(a)||Number(b)===result||result<0||(t===0)===mult||t===1&&x>9||t===2&&x<10)throw Error()
+}
 return [s,t,q,a,b,h||'천천히 다시 생각해 봐.',voice]
 })
 if(!raw.length||raw.length>3000)throw Error()
 return raw
 }
 function acceptRows(rows,source,url){localStorage.setItem(key+'.bank',JSON.stringify(rows));loadBank(rows);data.sheet=url;data.source=source;save()}
-let syncId=0
-async function sync(url,quiet){
-let seq=++syncId
-try{
-let m=url.match(/^https:\/\/docs\.google\.com\/spreadsheets\/d\/([a-zA-Z0-9_-]+)/)
-if(!m)throw Error()
-if(!quiet)$('#syncNote').textContent='문제표 확인 중…'
-const res=await fetch('https://docs.google.com/spreadsheets/d/'+m[1]+'/gviz/tq?tqx=out:csv&headers=1&sheet='+encodeURIComponent('문제은행'),{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout(9000)})
-if(!res.ok)throw Error()
-let rows=parseCSV(await res.text());if(seq!==syncId)return
-acceptRows(rows,'Google 시트 · '+day(),url);notice=''
-}catch{if(seq===syncId)notice='연결할 수 없어 기존 문제를 사용합니다. 공유 범위와 문제표 형식을 확인하세요.'}
-if(page===8&&tab===3&&!dialog)render()
-}
+let pendingBank=null
 function changePage(n){
 if(n===8&&!pinSession){pin();return}
 if(n!==8)pinSession=false
@@ -576,8 +574,8 @@ function render(){
 dialog='';music();stage.className='stage'+([3,4].includes(page)?' play':'')
 let out=page===3?routeView():page===4?quiz():page===8?report():sky()
 if([2,6,7,9].includes(page))out+='<div class="shade"></div>'
-if(page===0)out+=lane(trails(705,244)+platform(665,452,380)+spikes(936,452,2)+platform(-5,517,293)+jewel(42,412,31)+jewel(96,442,31)+jewel(156,465,31)+star(886,74,17)+star(620,139,9))+cat('hero')+logo()+'<div class="subtitle">별고양이의 우주 대모험</div>'+go(1,ic('play')+'시작하기','big titleplay')
-if(page===1)out+='<div class="shade" style="background:linear-gradient(90deg,transparent 20%,#100d4caa 80%)"></div><div class="bar"><div class="row"><span class="chip">'+ic('star')+' 별고양이　Lv. '+(1+Math.floor(data.win/3))+'</span>'+money()+'</div>'+row(btn('settings','설정')+go(8,ic('lock')+' 부모님'))+'</div>'+pad(6,73,34)+cat('',art(8,27,31,'top:auto;bottom:21%;rotate:-8deg'))+
+if(page===0)out+=lane(trails(705,244)+platform(665,452,380)+spikes(936,452,2)+platform(-5,517,293)+jewel(42,412,31)+jewel(96,442,31)+jewel(156,465,31)+star(886,74,17)+star(620,139,9))+cat('hero')+logo()+'<div class="subtitle">'+esc(data.name||'별고양이')+'의 우주 대모험</div>'+go(1,ic('play')+'시작하기','big titleplay')
+if(page===1)out+='<div class="shade" style="background:linear-gradient(90deg,transparent 20%,#100d4caa 80%)"></div><div class="bar"><div class="row"><span class="chip">'+ic('star')+' '+esc(data.name||'별고양이')+'　Lv. '+(1+Math.floor(data.win/3))+'</span>'+money()+'</div>'+row(btn('settings','설정')+go(8,ic('lock')+' 부모님'))+'</div>'+pad(6,73,34)+cat('',art(8,27,31,'top:auto;bottom:21%;rotate:-8deg'))+
 '<div style="'+art(45,23,49)+';text-shadow:0 .2cqw .3cqw #100947"><div class="tag">우주 정거장　01</div><div class="head" style="text-shadow:0 .23cqw .45cqw #160d39;font-size:4.2cqw;margin:.5cqw 0 2cqw">어디로 갈까?</div>'+go(2,ic('play')+' 모험 시작','big','width:100%')+'<div class="row" style="margin-top:2.2cqw">'+go(6,'꾸미기','glass','flex:1;padding:1.4cqw 0')+btn('practice','오답 복습','glass','flex:1;padding:1.4cqw 0')+go(5,'보스 도전','glass','flex:1;padding:1.4cqw 0')+'</div></div>'+
 center(btn('quest',ic('star')+' 오늘의 미션　'+today()+' / 3'),5)
 if(page===2)out+=headerBar(mode==='boss'?'보스 선택':'월드 선택')+'<div class="worlds">'+subs.map((n,i)=>btn('sub'+i,'<b>WORLD 0'+(i+1)+'</b>'+planet(i)+'<strong>'+n+'</strong><span>'+(pool().some(q=>q.s===i)?['곱셈까지','낱말과 맞춤법','기초 낱말','동식물'][i]:'쉬는 중')+'</span>','world','--hue:'+hue[i])).join('')+'</div>'
@@ -601,6 +599,7 @@ let a=b.dataset.act;audioOn();if(!a.startsWith('ans'))fx('tap')
 if(a.startsWith('go'))return changePage(+a.slice(2))
 if(a.startsWith('sub'))return playCourse(+a.slice(3))
 if(a.startsWith('topic')){topic=+a.slice(5);return start('normal')}
+if(a==='jump'&&e.detail===0)return jump()
 if(a.startsWith('ans'))return answer(+a.slice(3))
 if(a.startsWith('tab')){tab=+a.slice(3);yearDays=[1,7,30,1][tab];return render()}
 if(a.startsWith('focus')){let k=screen[+a.slice(5)];if(data.focus.includes(k))data.focus=data.focus.filter(x=>x!==k);else data.focus.push(k);save();return render()}
@@ -628,10 +627,12 @@ case 'music':case 'sfx':data[a]=!data[a];save();music();return settings()
 case 'newpin':return pin(true)
 case 'unlock':case 'setpin':return checkPin(a==='setpin')
 case 'download':return saveFile('별빛점프-'+day()+'.txt',$('.rp').innerText,'text/plain;charset=utf-8')
-case 'export':{let {pin,salt,sheet,...safe}=data;return saveFile('starjump-'+day()+'.json',JSON.stringify({version:1,game:safe}),'application/json')}
-case 'limit':data.limit=Math.min(120,Math.max(1,Math.round(+$('#limit').value)||20));save();render();return info('저장 완료',data.limit+'분이 지나면 휴식을 권합니다.')
-case 'builtin':syncId++;localStorage.removeItem(key+'.bank');loadBank(seedBank);data.sheet='';data.source='기본 문제';notice='';save();return render()
-case 'sync':return sync($('#sheet').value.trim(),false)
+case 'export':{let {pin,salt,sheet,name,...safe}=data;return saveFile('starjump-'+day()+'.json',JSON.stringify({version:1,game:safe}),'application/json')}
+case 'limit':data.name=$('#nickname').value.trim().slice(0,5);data.limit=Math.min(120,Math.max(1,Math.round(+$('#limit').value)||20));save();render();return info('저장 완료',data.limit+'분이 지나면 휴식을 권합니다.')
+case 'builtin':return modal('기본 문제로 복원','불러온 문제표 대신 기본 299문제를 사용합니다. 학습 기록은 유지돼요.',btn('close','취소')+btn('resetsheet','복원','big'))
+case 'resetsheet':localStorage.removeItem(key+'.bank');loadBank(seedBank);data.sheet='';data.source='기본 문제';notice='';save();return render()
+case 'sample':{let rows=[["사용 여부","교과","주제","문제","정답","오답","힌트","영어 음성"],...seedBank.map(([s,t,...r])=>['사용',subs[s],names[s][t],...r])];return saveFile('StarJump.csv','\uFEFF'+rows.map(r=>r.map(c=>'"'+c.replaceAll('"','""')+'"').join(',')).join('\r\n'),'text/csv;charset=utf-8')}
+case 'applyCSV':try{if(pendingBank){acceptRows(pendingBank,'CSV · '+day(),'');data.subjects.fill(true);data.active.fill(true);save();pendingBank=null;notice='';render()}}catch{info('저장 실패','저장 공간을 확인해 주세요.')}return
 case 'restoreOK':Object.assign(data,backup);suit=data.suit;save();backup=null;tab=0;yearDays=1;return render()
 }
 })
@@ -645,7 +646,7 @@ if(!el.files?.length)return
 try{
 let f=el.files[0];if(f.size>1500000)throw Error()
 let src=await f.text();if(page!==8||!pinSession)return
-if(el.id==='csv'){let rows=parseCSV(src);syncId++;acceptRows(rows,'CSV · '+day(),'');notice='';render()}
+if(el.id==='csv'){let rows=parseCSV(src);pendingBank=rows;el.value='';modal('문제 '+rows.length+'개 확인',subs.map((s,i)=>s+' '+rows.filter(r=>r[0]===i).length+'개').join(' · ')+'<br>기존 문제 목록을 교체하고 학습 범위를 파일에 맞춥니다. 학습 기록은 남아요.',btn('close','취소')+btn('applyCSV','적용','big'))}
 if(el.id==='restore'){
 let raw=JSON.parse(src),g=raw.game
 if(raw.version!==1||!g||!clothes[g.suit]||!Array.isArray(g.owned)||!Array.isArray(g.focus)||!Array.isArray(g.subjects)||!Array.isArray(g.active)||!g.days||!g.history||!g.stars)throw Error()
@@ -678,5 +679,5 @@ window.addEventListener('keyup',e=>{if(round&&e.code==='Space')round.hold=false}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&[3,4].includes(page))pause();if(document.hidden&&page===8)changePage(1);music();save()})
 window.addEventListener('pagehide',save)
 render();requestAnimationFrame(frame)
-if(data.sheet)sync(data.sheet,true)
+
 </script></body></html>
