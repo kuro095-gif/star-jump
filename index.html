@@ -185,12 +185,189 @@ body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center
 #sj-review .suit{font-size:2.7cqw}
 }
 @media(orientation:portrait){#sj-review{width:100%}body{background:#0c0c2e}}
+
+#sj-review .art{overflow:visible}
+#sj-review .runner,#sj-review .pilot{pointer-events:none;z-index:0}
+#sj-review .shade.block{z-index:12}
+#sj-review .toast{z-index:13}
+#sj-review #bazaar{position:absolute;inset:0;padding:2cqw 3cqw 2.7cqw;display:flex;flex-direction:column;gap:1.6cqw;background:radial-gradient(ellipse at 18% 46%,#5934ba77,transparent 49%),linear-gradient(0deg,#10113ad9,transparent)}
+#sj-review #bazaar .bar{position:static}
+#sj-review .baztabs{display:grid;grid-template-columns:repeat(5,1fr);gap:1cqw}
+#sj-review button.active{color:#201448;background:linear-gradient(#feffac,#ffbe41);border-color:#fff2b8}
+#sj-review .boutique{min-height:0;display:grid;grid-template-columns:36% 1fr;gap:2.5cqw;flex:1}
+#sj-review .mirror{position:relative;text-align:center;display:flex;flex-direction:column;justify-content:end;gap:.8cqw;align-items:center;isolation:isolate}
+#sj-review .mirror .art:not(.mannequin){z-index:-1}
+#sj-review .shelf{display:flex;flex-direction:column;gap:1cqw;min-height:0}
+#sj-review .stock{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:1cqw;flex:1;min-height:0}
+#sj-review .stock button{box-shadow:0 .33cqw #0f0a32;border-radius:1.7cqw;background:radial-gradient(ellipse at 50% 27%,#6869b6,#2e2868 70%);position:relative;border:.22cqw solid #777ec6;display:flex;flex-direction:column;align-items:center;justify-content:end;padding:.4cqw;gap:.1cqw;font-size:1.53cqw;font-weight:750}
+#sj-review .stock button.selected{border-color:var(--mint);background:radial-gradient(ellipse at top,#369996,#172758)}
+#sj-review .stock svg.art{position:static;width:8.3cqw;height:8.3cqw}
+#sj-review .stock span{color:#ffe78a;font-size:1.45cqw}
+#sj-review .stock i{font-style:normal;font-weight:1000;position:absolute;top:.5cqw;left:.8cqw;font-size:1.7cqw}
+#sj-review .stock .locked{filter:brightness(.26) saturate(.3)}
+#sj-review .shopfoot{display:flex;gap:.6cqw;align-items:center;justify-content:space-between}
+#sj-review .shopfoot button{padding:.7cqw 1.25cqw;font-size:1.7cqw}
+#sj-review .shopfoot .big{min-width:17cqw}
+#sj-review .stock em{font-size:1.2cqw;font-style:normal}
+#sj-review .shopfoot span{font-size:1.6cqw}
+#sj-review .stage button:disabled{opacity:.59;cursor:default}
+#sj-review .tryjump{animation:leap .9s ease-in-out}
+#sj-review .wings{transform-origin:80px 180px;animation:flap 1.3s ease-in-out infinite}
+#sj-review .hat5,#sj-review .hat7,#sj-review .hat10{animation:float 1.2s infinite}
+#sj-review .rarS,#sj-review .rarA{filter:drop-shadow(0 0 .55cqw var(--glow))}
+#sj-review .rain{animation:rainbow 3s linear infinite}
+#sj-review .capsule{height:17cqw;display:block;margin:auto;filter:drop-shadow(0 0 2cqw #94abff90)}
+#sj-review .unseal{animation:rattle .22s infinite alternate}
+#sj-review .drop{animation:come .38s ease-out both}
+#sj-review .prob{display:flex;justify-content:space-evenly;gap:.7cqw;align-items:center}
+#sj-review .prob b{flex:1;color:white;background:#0e113e;border-radius:1cqw;padding:1cqw .25cqw}
+#sj-review .token{color:#ffe98d}
+#sj-review .fever{position:absolute;left:3.7%;top:16%;font-size:max(10px,1.45cqw);background:#11143bea;border-radius:1.3cqw;padding:.55cqw 1.1cqw;width:21%;pointer-events:none}
+#sj-review .fever .track{height:.7cqw;margin:.3cqw 0}
+#sj-review .fever .track i{background:linear-gradient(90deg,#ff518e,#ffda4d)}
+#sj-review #routeMsg{top:17%!important;left:24%;width:52%}
+#sj-review #routeMsg span{white-space:normal}
+#sj-review .zone{position:absolute;right:3.7%;top:16%;font-size:max(10px,1.6cqw);background:#171647de;border-radius:1.1cqw;padding:.65cqw 1cqw;pointer-events:none}
+#sj-review .store-entry{color:#ffed99}
+#sj-review .glint{animation:flash 1.6s ease infinite alternate;transform-box:fill-box;transform-origin:center}
+#sj-review .heat{box-shadow:inset 0 0 4cqw #ffa634ae;position:absolute;inset:0;pointer-events:none}
+#sj-review .answers.collect span .ic{position:static;width:1em}#sj-review .orbitem{position:absolute;top:18%;left:46%;width:10%;pointer-events:none}
+#sj-review .qbox,#sj-review .answers{z-index:1}
+#sj-review .stage.play .pop{z-index:2}
+@keyframes flash{to{scale:.55;opacity:.5}}
+@keyframes leap{45%{translate:0 -35%;transform:rotate(15deg)}}
+@keyframes flap{50%{transform:rotate(-9deg) scale(.97)}}
+@keyframes rainbow{to{filter:hue-rotate(360deg)}}
+@keyframes rattle{from{transform:translateX(-4px) rotate(-9deg)}to{transform:translateX(4px) rotate(9deg)}}
+@container(max-width:650px){
+#sj-review .stage:has(#bazaar){aspect-ratio:1.08}
+#sj-review .stock button{font-size:max(10px,2.4cqw)}
+#sj-review .stock svg.art{width:11cqw;height:11cqw}
+#sj-review .stock span,#sj-review .stock i,#sj-review .stock em{font-size:max(10px,2.1cqw)}
+#sj-review .boutique{grid-template-columns:30% 1fr;gap:1.2cqw}
+#sj-review .shopfoot .glass,#sj-review .shopfoot .big,#sj-review .shopfoot span{font-size:max(10px,2.3cqw)}
+#sj-review .shopfoot button{min-height:8cqw}
+#sj-review .baztabs button{padding:.6cqw .3cqw;min-height:8cqw}
+#sj-review .capsule{height:24cqw}
+#sj-review .mirror{justify-content:center}
+#sj-review .mirror .head{font-size:3cqw}
+#sj-review .mirror .art:not(.mannequin){display:none}
+#sj-review .mirror .mannequin{position:static!important;width:95%!important;margin-top:5cqw}
+#sj-review .mirror .text{font-size:max(10px,2.3cqw)}
+#sj-review .fever{top:15%;width:24%;left:2%}
+#sj-review .zone{right:2%;top:15%}
+}
+@media(max-aspect-ratio:3/4){
+#sj-review .stage:has(#bazaar){aspect-ratio:auto;height:min(169cqw,96dvh);min-height:132cqw}
+#sj-review .boutique{grid-template-columns:1fr;grid-template-rows:33% auto}
+#sj-review .mirror{display:grid;grid-template-columns:42% auto;grid-template-rows:repeat(3,auto);align-content:center;justify-items:center}
+#sj-review .mirror .mannequin{grid-column:1;grid-row:1/4;max-width:33cqw}
+#sj-review .stock svg.art{width:18cqw;height:18cqw}
+#sj-review .stock button,#sj-review .stock span,#sj-review .stock i,#sj-review .shopfoot .glass,#sj-review .shopfoot .big,#sj-review .shopfoot span{font-size:max(12px,3cqw)}
+#sj-review .stock button{justify-content:center}
+#sj-review .shopfoot button,#sj-review .baztabs button{min-height:10cqw}
+#sj-review .capsule{height:30cqw;grid-column:1;grid-row:1/4}
+#sj-review .shelf{gap:2.5cqw}
+#sj-review .mirror .head{font-size:4cqw}
+#sj-review .mirror .text{font-size:3cqw}
+}
+@media(prefers-reduced-motion:reduce){#sj-review *{animation-duration:.001s!important;animation-iteration-count:1!important}}
+
 </style></head><body><main id="sj-review"><div class="sj-frame"><div class="stage" aria-label="별빛 점프"></div></div></main>
 <script>
 'use strict'
 const root=document.getElementById('sj-review'),stage=root.querySelector('.stage')
 const design={trail:true,star:true,accent:'#56ffdf'}
 const clothes=[['귤빛 우주복','#ff9e35','#ff623e'],['민트 우주복','#51f5dc','#168eff'],['포도 우주복','#be8aff','#963aea']]
+
+// 0–2 are the original save IDs. 3–12 are regular suits, 13–31 are capsule suits.
+const palette=[
+ ['불꽃 전사','ff6331','be2434','ffde45'],['얼음 기사','82edff','3674ca','e2ffff'],
+ ['그림자 닌자','525576','161631','ff426e'],['공룡 잠옷','96e36b','299f88','ffe088'],
+ ['꿀벌 슈트','ffda4b','582854','fff4ce'],['상어 슈트','63aae7','3745a5','e9fcff'],
+ ['축구 선수','28cfa6','12668d','ffffff'],['은하 탐험가','f7faff','837ece','ffc333'],
+ ['번개 히어로','357ff9','3e2fa7','ffed4f'],['메카 로봇','8193b7','3f4367','5affff'],
+ ['황금 드래곤','ffd53e','ef731d','fff6a8'],['은하의 지배자','8e50f7','362291','6ffffe'],
+ ['불사조','ff5259','c32a65','ffe554'],['천둥의 신','4a76fa','3a229c','ffff93'],
+ ['무지개 신화','f87bec','703bef','81fffe'],
+ ['달빛 검사','8b97f1','4938a4','fff3ad'],['빙하의 수호자','38deef','4754d8','ccffff'],
+ ['밤의 기사','473872','191335','cf90ff'],['용암 거인','8c3344','41234b','ff8936'],
+ ['다이아몬드 전사','71c5ff','3652ac','fffffe'],['폭풍의 질주자','5dccc7','276582','c4fffb'],
+ ['우주 해적','bf4261','572554','ffcf70'],['판다 슈트','fffef4','32284b','7dda72'],
+ ['개구리 슈트','81df57','289267','fff6ab'],['수박 슈트','fe5d7d','118256','c5ff7e'],
+ ['피자 요리사','fff7db','d6504b','ffcf45'],['펭귄 슈트','494976','171531','ffba42'],
+ ['호박 기사','ff8831','9a422b','89ef68'],['호랑이 전사','ffa128','693427','fff5dd']
+]
+clothes.push(...palette.map(([n,...c])=>[n,...c.map(x=>'#'+x)]))
+const hats=['모자 벗기','황금 왕관','마술사 모자','카우보이 모자','특공대 헬멧','토끼 귀','유니콘 뿔','UFO 모자','번개 헤드셋','드래곤 헬멧','천사의 고리']
+const grades={S:{first:13,count:5,cost:20,refund:10,color:'#ffdf67',title:'전설'},A:{first:18,count:6,cost:10,refund:5,color:'#eeadff',title:'영웅'},B:{first:24,count:8,cost:5,refund:2,color:'#7fd9ff',title:'희귀'},C:{color:'#d9dbef',title:'별 조각'}}
+const rarity=i=>i<13?'':i<18?'S':i<24?'A':'B'
+const pathArt=(d,f,w=5,s='#191344')=>'<path d="'+d+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"/>'
+const oval=(x,y,rx,ry,c,w=5,s='#191344')=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+w+'"/>'
+const mirror=shape=>shape+'<g transform="translate(300 0) scale(-1 1)">'+shape+'</g>'
+function headgear(h){
+if(!h)return ''
+let p=pathArt,e=oval,y='#ffcf3c',f='#fffbe0',c='#59f7fc'
+return '<g class="hat'+h+'">'+[
+'',
+p('M86 53L71 -15L119 12L150 -32L181 12L227 -15L213 53Z',y)+p('M87 36H214L213 53H87Z','#fff29e')+p('M150 0L165 19L150 35L135 19Z','#ff4571')+mirror(e(73,-14,9,9,f)),
+e(150,44,115,22,'#443286')+p('M89 37L66 -36H234L211 37Q150 54 89 37','#32205f')+p('M84 16H216L211 38H89Z','#fc467d')+star(150,-9,21,y),
+p('M35 15Q54 38 85 24L99 -17Q109 -30 150 -12Q200 -33 204 -12L218 24Q254 32 270 10Q267 79 149 64Q36 72 35 15Z','#ca6c38')+p('M88 16Q151 30 213 16L221 35Q152 55 81 34Z','#70313c')+star(151,33,21,y),
+p('M49 61Q57 -21 150 -16Q248 -20 257 61Z','#76965a')+p('M93 48L79 22L115 2L142 21L123 45M175 3L210 7L223 28L179 37','#3b675f',0)+p('M38 45H264V68H38Z','#49634a')+mirror(e(117,43,29,23,c,7)),
+mirror(p('M91 55Q31 -51 80 -59Q116 -65 130 54Z','#fffbff')+p('M105 40Q62 -40 83 -44Q96 -46 115 34Z','#ffa2c5',0)),
+p('M111 49L151 -55L188 49Z','#f9a3ff')+p('M124 11L167 -5L178 22L114 37Z',c,3)+star(154,-50,14,y),
+e(150,28,93,20,'#7d6dfb')+p('M96 21Q112 -60 205 0L209 21Z',c)+rep(5,i=>e(90+i*30,31,6,5,y,1)),
+p('M33 107Q26 -64 199 7Q262 26 264 103','none',17,'#ffcc32')+mirror(e(42,119,24,46,'#493ea5')+p('M48 79L19 123H38L27 155L63 106H47L57 79Z',y,3)),
+mirror(p('M88 50Q21 41 19 -35L95 19Z','#f24c58')+p('M59 63L109 8L149 31L150 60Z','#be3369'))+p('M148 -19L175 26L150 71L125 26Z',y),
+e(150,2,106,24,'none',15,y)+e(150,-1,106,24,'none',5,f)+star(218,-19,20)
+][h]+'</g>'
+}
+function suitArt(i,behind){
+if(i<3)return ''
+let [,c,d,a]=clothes[i],p=pathArt,e=oval
+if(behind){
+let wing=i===13||i===20?'M80 179L-12 59L-6 186L32 167L51 212Z':i===15?'M94 198Q-20 179 -11 21L34 95L42 33L70 140Z':'M98 189L6 75Q-9 172 77 203Z'
+if([7,13,15,17,20].includes(i))return mirror('<g class="wings">'+p(wing,i===7?'#d4ffff':c)+p('M12 98L78 180L31 161Z',a,0)+'</g>')
+if([5,11,18,30].includes(i))return p('M163 181Q86 135 -7 244L80 232L79 266L175 218Z',i===11?'#ff4255':d)
+if(i===6||i===8)return p('M114 66L'+(i===8?'115 -27L203 57':'67 -7L72 90L24 49L43 159L8 137L21 202L106 189')+'Z',d)
+if(i===14||i===23)return e(150,145,170,51,'none',10,a).replace('<ellipse','<ellipse transform="rotate(-25 150 145)"')
+return ''
+}
+let body=p('M100 170L153 189L201 169L209 213L181 235L121 235L94 210Z',c)+p('M106 208Q150 224 201 201L195 223Q143 243 111 222Z',d,3)
+let mark=[
+p('M89 70L105 27L124 41L153 -9L168 37L191 18L209 67Z',a)+p('M141 61L155 24L170 61Z','#ff741e',0),
+mirror(p('M62 108L22 46L64 55L94 89Z',a))+p('M152 18L175 50L152 72L129 50Z',a),
+p('M48 55H249V78H48Z',d)+p('M86 139Q166 154 251 135L229 173L138 183L95 168Z','#ff4164')+star(162,65,16),
+mirror(e(108,58,10,12,'#162451'))+rep(5,j=>p('M'+(90+j*30)+' 78l13 16 11 -16Z','#fff',3)),
+mirror(p('M116 60Q144 9 94 -2','none',7)+e(93,0,11,11,d))+p('M97 191H205V205H97Z',d,0),
+rep(5,j=>p('M'+(95+j*28)+' 154l14 -20 12 20Z','#fff',2)),
+'<text x="150" y="220" font-size="43" text-anchor="middle" font-weight="900" fill="white">7</text>'+mirror(p('M60 56L72 40L102 57L79 74Z',a,2)),
+p('M89 84Q165 52 239 82','none',10,a)+mirror(e(60,122,13,20,a,3)),
+p('M164 22L121 56H148L133 80L190 40H159L174 22Z',a,3),
+mirror(p('M78 58L28 77V127L56 142L65 101L114 65Z',d)+e(52,95,9,9,a)),
+mirror(p('M103 73Q26 67 49 -24L104 45L131 53Z','#ffc539')+p('M92 64L63 22L113 61Z',a,0))+star(156,53,19),
+rep(8,j=>star(92+j*16,43+j%3*12,5+j%4,a))+e(153,201,23,16,d,4,a),
+p('M109 58L81 -17L146 30L169 -26L177 28L221 -1L191 67Z',a)+star(155,46,20,'#ff5252'),
+mirror(p('M80 85L27 66L60 50L21 -5L96 44L65 60Z',a)),
+rep(5,j=>p('M69 '+(72-j*7)+'Q148 '+(39-j*7)+' 230 '+(72-j*7),'none',8,['#ff496b','#ffb92f','#e6fd4f','#59ffda','#819afe'][j])),
+e(150,48,31,30,a,2)+e(162,39,26,25,c,0),
+mirror(p('M80 91L29 42L65 40L77 8L114 74Z',a))+star(150,55,18),
+mirror(p('M88 69L7 22L24 73L46 70L55 99Z',d))+mirror(p('M100 95L143 110L116 110Z',a,0)),
+mirror(p('M117 48L93 59L117 66L99 78','none',7,a))+p('M126 188L167 203L146 218L174 225','none',7,a),
+p('M107 41L129 20H175L195 41L150 77Z',a)+p('M109 42H191M133 42L151 72L166 42','none',4,c),
+mirror(p('M83 83L21 45L42 79L18 86L66 115Z',a))+p('M104 54Q106 21 150 35Q189 56 138 62','none',7,a),
+p('M68 45L238 152','none',8)+e(131,120,32,31,'#252044')+star(132,119,12,a),
+mirror(e(85,36,33,32,d)+e(85,36,14,15,'#ffbbcc',0))+e(169,148,10,6,'#191344',0),
+mirror(e(102,45,29,30,'#fff')+e(107,46,13,16,'#202340',0))+p('M139 142Q173 166 209 142','none',5,a),
+p('M76 53Q155 21 230 54','none',15,d)+rep(5,j=>e(103+j*24,65,4,7,'#281635',0)),
+p('M84 53L71 16Q36 -26 108 -23Q150 -66 181 -24Q251 -29 220 19L214 56Z','#fff')+p('M84 32H218V55H84Z',d),
+p('M138 145L172 132L200 146L171 169Z',a)+e(151,202,33,20,'#fff',2),
+p('M103 60L137 24L145 -8L169 -5L160 30L199 63Z',a)+mirror(p('M55 49Q30 78 48 102','none',9,d)),
+mirror(p('M74 31L118 71L74 54ZM50 82L94 95L51 107ZM60 136L86 147L64 157Z',d,0))+p('M135 44L150 71L168 44Z',d,0)
+][i-3]
+return body+(i!==9?star(153,203,16,a):'')+mark
+}
+
 const subs=['수학','국어','영어','과학'],topics=['두 자리 수 × 한 자리 수','바른 맞춤법','동물 낱말','곤충의 특징']
 const hue=['#55ffe0','#ffa3dc','#ffda64','#94ccff']
 let page=0,sub=0,suit=0,paused=false
@@ -233,10 +410,10 @@ rep(6,i=>'<path d="M0 '+(468+4*i*i)+'h1024" stroke="#968bfe" opacity=".42"/>')+
 '<path d="M0 514L60 476L98 520H177L243 576H0ZM1024 460L981 503H918L840 576H1024Z" fill="#161443"/>',
 'sky','width:100%;height:100%;'+(mode===2?'filter:hue-rotate(35deg) saturate(1.25)':'')).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ')
 }
-function cat(cl='',style='',s=suit){
+function cat(cl='',style='',s=suit,hat=data.hat){
 const [,orange,shadow]=clothes[s]
 return svg('0 0 300 300',
-'<g stroke="#191344" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">'+
+suitArt(s,true)+'<g stroke="#191344" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">'+
 '<path d="M105 200C27 251 11 183 30 177C45 172 41 212 85 176Z" fill="'+orange+'"/><path d="M38 217Q41 196 57 198M69 220L66 205" stroke="'+shadow+'"/>'+
 '<path d="M105 159Q52 166 18 123L23 149L7 164Q53 191 103 183" fill="#ff3868"/><path d="M14 163Q57 177 92 166" stroke="#ff885c" stroke-width="5" fill="none"/>'+
 '<path d="M138 194L114 242L97 259L73 244L82 211L110 199M171 197L216 197L244 229L222 252L186 229L154 227" fill="#7976dc"/>'+
@@ -255,7 +432,7 @@ return svg('0 0 300 300',
 '<path d="M111 138L122 139M221 136L231 134" stroke="#ff7095" stroke-width="7"/>'+
 '<rect x="37" y="94" rx="13" width="39" height="59" fill="#e7fbff"/><rect x="39" y="107" rx="6" width="19" height="33" fill="#38e6ff" stroke-width="4"/>'+
 '<path d="M158 199L174 193L185 199L182 216L162 218Z" fill="#40f1ff" stroke-width="4"/></g>'+
-star(109,102,8)+star(72,66,11,'#fffdd4'),'art '+cl,style)
+suitArt(s,false)+headgear(hat)+(s>=13&&s<24?'<g class="glint">'+star(17,143,18,clothes[s][3])+star(263,51,16,clothes[s][3])+star(278,204,11)+'</g>':'')+star(109,102,8)+star(72,66,11,'#fffdd4'),'art '+cl+' rar'+rarity(s)+(s===17?' rain':''),style+';--glow:'+(clothes[s][3]||'#fff'))
 }
 function logo(){
 const glyphs='<g fill-rule="evenodd"><path d="M4 5H23V18H46V5H65V66H4ZM23 34V50H46V34ZM71 13H91V3H111V70H91V60H71V44H91V29H71ZM9 75H111V111H30V118H114V134H9V96H91V90H9Z"/><path d="M132 5H153V18H181V5H202V65H132ZM153 34V48H181V34ZM214 3H236V68H214ZM173 70H197V79H232V95H198Q208 112 240 115L233 135Q202 132 185 113Q167 131 135 135L128 115Q162 111 172 95H137V79H173Z"/><path d="M284 6H351V25H330Q332 48 356 55L346 73Q326 67 317 50Q306 67 285 74L275 55Q300 46 304 25H284ZM355 28H373V3H395V74H373V47H355ZM286 80H395V134H286ZM308 98V115H373V98Z"/><path d="M418 12H522V33H507V72H522V93H418V72H433V33H418ZM455 33V72H485V33ZM411 106H529V128H411Z"/></g>'
@@ -285,12 +462,139 @@ const seedBank=[[0,0,"123 + 20","143","133","백, 십, 일의 자리를 맞춰 �
 const $=s=>stage.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const names=[['덧셈과 뺄셈','구구단','두 자리 수 × 한 자리 수'],['맞춤법','반대말','비슷한 말'],['동물','색과 숫자','생활 낱말'],['동물의 특징','식물의 특징','한살이']]
 const key='star-jump.game.v1',day=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,0),String(d.getDate()).padStart(2,0)].join('-')}
-const defaults={gems:0,stars:{},suit:0,owned:[0],combo:0,days:{},history:{},focus:[],music:true,sfx:true,speed:1,level:1,subjects:[true,true,true,true],limit:20,win:0,name:'',pin:'',sheet:'',source:'기본 문제',active:[true,true,true],fixed:[]}
+const defaults={hat:0,hats:[],shards:0,drawLimit:3,gems:0,stars:{},suit:0,owned:[0],combo:0,days:{},history:{},focus:[],music:true,sfx:true,speed:1,level:1,subjects:[true,true,true,true],limit:20,win:0,name:'',pin:'',sheet:'',source:'기본 문제',active:[true,true,true],fixed:[]}
 function read(k,other){try{return JSON.parse(localStorage.getItem(k))??other}catch{return other}}
 const data={...defaults,...read(key,{})}
 suit=data.suit
+
+const allItems=Array.from({length:42},(_,i)=>i)
+const itemName=i=>i<32?clothes[i][0]:hats[i-31]
+const owned=i=>i<32?data.owned.includes(i):data.hats.includes(i-31)
+const price=i=>i<3?100*i:i<13?500:i>=32?1000:null
+const itemGrade=i=>i<32?rarity(i):''
+const collection=()=>allItems.filter(owned).length
+let section=0,offset=0,chosen=0,trySuit=0,tryHat=0,drawTimer=0,prize=null
+const slots=['의상','모자','캡슐','옷장','도감']
+const tally=()=>stats().draws||0
+const chooseGrade=n=>n<4?'S':n<14?'A':n<29?'B':'C'
+function randomBelow(n){
+const u=new Uint32Array(1),bound=Math.floor(4294967296/n)*n
+do{crypto.getRandomValues(u)}while(u[0]>=bound)
+return u[0]%n
+}
+function capsule(){
+return svg('0 0 240 240','<circle cx="120" cy="120" r="100" stroke="#9c85ff" stroke-width="2" stroke-dasharray="12 11" fill="#5230b7"/><g transform="rotate(17 120 120)">'+oval(120,120,83,83,'#99fff7',8)+pathArt('M37 120a83 83 0 0 1 166 0Z','#ff527a',8)+pathArt('M37 118H203','none',17)+pathArt('M68 83Q89 52 129 59','none',10,'#ffced7')+oval(120,120,33,33,'#ffdc57',8)+star(120,120,23)+'</g>'+star(25,57,18,'#fff098')+star(212,171,16),'capsule')
+}
+function items(){
+return allItems.filter(i=>section===0?i<13:section===1?i>=32:section===3?owned(i):true)
+}
+function openStore(){
+section=0;offset=0;trySuit=suit;tryHat=data.hat;chosen=suit<13?suit:0
+offset=Math.floor(chosen/6)
+}
+function drawPanel(){
+let free=Math.max(0,data.drawLimit-tally())
+return '<div class="mirror">'+capsule()+'<div class="head">신비의 캡슐</div><div class="text">오늘 남은 횟수 '+free+' / '+data.drawLimit+'</div>'+btn('odds','확률 · 교환 안내')+'</div><div class="shelf pbox" style="text-align:center;justify-content:space-evenly"><div class="prob">'+['S 4%','A 10%','B 15%','C 71%'].map(x=>'<b style="color:'+grades[x[0]].color+'">'+x+'</b>').join('')+'</div><div class="text">S · A · B는 특수 의상, C는 별 조각 1개<br>이미 모은 등급은 조각으로 받아요.</div>'+btn('draw','캡슐 한 번　'+ic('gem')+' 400','big','',free&&data.gems>=400?'':'disabled')+'<div class="token">✦ 별 조각 '+data.shards+'개</div>'+row(['B','A','S'].map(k=>btn('swap'+k,k+' 교환 ✦'+grades[k].cost)).join(''))+'</div>'
+}
+function shop(){
+let list=items(),count=Math.ceil(list.length/6)
+const head=headerBar('우주 상점',row('<span class="chip token">✦ '+data.shards+'</span>'+money()))
+const nav='<nav class="baztabs">'+slots.map((s,i)=>btn('shop'+i,s,'glass'+(i===section?' active':''),'','aria-pressed="'+(i===section)+'"')).join('')+'</nav>'
+if(section===2)return '<div id="bazaar">'+head+nav+'<div class="boutique">'+drawPanel()+'</div></div>'
+let prev=trySuit,hat=tryHat
+let show=chosen>=0, grade=show?itemGrade(chosen):'',valid=show&&owned(chosen),available=owned(prev)&&(!hat||owned(hat+31))
+let title=show?itemName(chosen):'모자 벗기'
+let mainAction=grade&&!valid?btn('shop2','캡슐 보기','big'):show&&!valid?btn('buyitem',ic('gem')+price(chosen)+' 구매','big'):btn('equip','착용하기','big','',available?'':'disabled')
+let result='<div class="mirror">'+pad(9,50,82)+cat('mannequin',art(19,10,62),prev,hat)+'<div class="head" style="color:'+(grade?grades[grade].color:'#fff')+'">'+(grade?grade+' · ':'')+title+'</div><div class="text">'+(section===4?'수집 '+collection()+' / 42':valid?'보유 중':grade?'캡슐 한정':show?'미리 입어 보는 중':'모자 없이 착용')+'</div>'+row(btn('try','점프')+btn('bare','모자 벗기'))+'</div>'
+let grid=list.slice(offset*6,offset*6+6).map(i=>{
+let mine=owned(i),k=itemGrade(i),marked=i===chosen,stamp=mine?(i===suit||i===data.hat+31&&i>=32?'착용 중':'보유'):k?'캡슐 전용':ic('gem')+' '+price(i)
+return btn('preview'+i,cat(section===4&&!mine?'locked':'','',i<32?i:0,i<32?0:i-31)+(k?'<i style="color:'+grades[k].color+'">'+k+'</i>':'')+'<strong>'+itemName(i)+'</strong><span>'+stamp+'</span>',marked?'selected':'','','aria-pressed="'+marked+'"')
+}).join('')
+let foot='<div class="shopfoot">'+btn('prev','◀','glass','','aria-label="이전 목록" '+(!offset?'disabled':''))+'<span>'+(offset+1)+' / '+count+'</span>'+btn('next','▶','glass','','aria-label="다음 목록" '+(offset>=count-1?'disabled':''))+btn('revert','원래대로')+mainAction+'</div>'
+return '<div id="bazaar">'+head+nav+'<div class="boutique">'+result+'<div class="shelf"><div class="stock">'+grid+'</div>'+foot+'</div></div></div>'
+}
+function shopTransaction(change){
+const prior=JSON.stringify(data)
+try{
+if(!saved||stale)throw Error()
+change()
+localStorage.setItem(key,JSON.stringify(data));suit=data.suit
+return true
+}catch{Object.assign(data,JSON.parse(prior));suit=data.suit;info('저장할 수 없어요','거래를 취소했어요. 브라우저 저장 공간을 확인해 주세요.');return false}
+}
+function roll(){
+if(tally()>=data.drawLimit||data.gems<400||prize||!$('#rollConfirm'))return
+const k=chooseGrade(randomBelow(100)),g=grades[k]
+const choices=allItems.filter(i=>itemGrade(i)===k&&!owned(i))
+const pick=choices.length?choices[randomBelow(choices.length)]:null
+const pieces=pick!==null?0:k==='C'?1:g.refund
+if(!shopTransaction(()=>{data.gems-=400;stats().draws=tally()+1;data.shards+=pieces;if(pick!==null)data.owned.push(pick)}))return
+prize={k,pick,pieces}
+render()
+modal('캡슐 열기','<div class="unseal">'+capsule()+'</div>',btn('reveal','연출 건너뛰기'))
+fx('jump');drawTimer=setTimeout(reveal,1350)
+}
+function reveal(){
+if(stale||!prize||page!==6)return
+clearTimeout(drawTimer)
+let {k,pick,pieces}=prize;prize=null
+fx(pieces?'pick':k==='B'?'ok':'win');if(k==='S'&&!pieces)stage.insertAdjacentHTML('beforeend',lane(rep(33,i=>star(i*613%1024,i*257%576,11+i%9,'#ffdf67'))).replace('z-index:-1','z-index:3'))
+let picture=pieces?'<div style="color:#ffda6a;font-size:7cqw">✦ +'+pieces+'</div>':cat('drop','position:static;width:18cqw;margin-top:2cqw',pick,0)
+modal('<span style="color:'+grades[k].color+'">'+k+' · '+grades[k].title+'</span>',picture+'<div>'+(pieces?(k==='C'?'별 조각 1개를 받았어!':'이 등급을 모두 모아서 별 조각 '+pieces+'개를 받았어!'):itemName(pick)+' 획득!')+'</div>',btn('close','확인')+(pieces?'':btn('wear'+pick,'바로 입기','big')))
+}
+function storeClick(a){
+if(a.startsWith('shop')){section=+a.slice(4);offset=0;if(section===3){trySuit=suit;tryHat=data.hat}chosen=items()[0]??0;if(section!==2)preview(chosen);return render()}
+if(a==='prev'||a==='next'){offset+=a==='prev'?-1:1;preview(items()[offset*6]);return render()}
+if(a.startsWith('preview')){preview(+a.slice(7));return render()}
+if(a==='try'){const c=$('.mannequin');c.classList.remove('tryjump');void c.offsetWidth;c.classList.add('tryjump');return}
+if(a==='bare'){tryHat=0;chosen=-1;return render()}
+if(a==='revert'){trySuit=suit;tryHat=data.hat;section=3;chosen=suit;offset=Math.floor(items().indexOf(suit)/6);return render()}
+if(a==='buyitem'){
+const cost=price(chosen)
+if(cost===null||owned(chosen)||chosen<0)return
+if(data.gems<cost)return info('다이아가 부족해요',(cost-data.gems)+'개가 더 필요해. 모험에서 모아 봐!')
+return modal(itemName(chosen),'다이아 '+cost+'개로 구매할까?<br>구매 후 잔액 '+(data.gems-cost)+'개',btn('close','취소')+btn('confirmItem','구매','big'))
+}
+if(a==='confirmItem'){
+const i=chosen,cost=price(i)
+if(!dialog||i<0||owned(i)||cost===null||data.gems<cost)return
+if(shopTransaction(()=>{data.gems-=cost;if(i<32)data.owned.push(i);else data.hats.push(i-31)})){
+fx('win');render();modal('옷장에 보관했어!',itemName(i),btn('close','확인')+btn('wear'+i,'바로 착용','big'))
+}return
+}
+if(a.startsWith('wear')){
+let i=+a.slice(4);if(!owned(i))return
+trySuit=i<32?i:suit;tryHat=i<32?data.hat:i-31;chosen=i
+}
+if(a==='equip'||a.startsWith('wear')){
+if(!owned(trySuit)||tryHat&&!data.hats.includes(tryHat))return
+if(shopTransaction(()=>{data.suit=trySuit;data.hat=tryHat})){section=3;chosen=suit;offset=Math.floor(items().indexOf(chosen)/6);render();fx('ok')}return
+}
+if(a==='draw')return modal('캡슐 한 번 열기','<div id="rollConfirm">다이아 400개를 사용할까?<br>S 4% · A 10% · B 15% · C 71%<br>C는 의상 없이 별 조각 1개를 받아요.<br>남는 다이아 '+(data.gems-400)+'개</div>',btn('close','취소')+btn('roll','400개 사용','big'))
+if(a==='roll')return roll()
+if(a==='reveal')return reveal()
+if(a==='odds')return info('캡슐 안내','1회 400다이아 · 하루 '+data.drawLimit+'회까지<br>S 4% · A 10% · B 15% · C 71%<br>매번 같은 확률로 등급을 정해요. 등급 안에서는 아직 없는 의상 중 하나가 같은 확률로 나와요.<br>모두 모은 등급은 S 10개, A 5개, B 2개의 별 조각을 줘요. C는 별 조각 1개예요.<br>별 조각 20개, 10개, 5개로 각각 S, A, B 의상을 골라 받을 수 있어요.')
+if(a.startsWith('swap')){
+const k=a.slice(4),list=allItems.filter(i=>itemGrade(i)===k&&!owned(i))
+return modal(k+' 의상 · ✦ '+grades[k].cost+'개',list.length?'별 조각 '+data.shards+'개 보유<br>'+list.map(i=>btn('trade'+i,itemName(i),'glass','margin:.5cqw',data.shards<grades[k].cost?'disabled':'')).join(''):'이 등급을 모두 모았어!',btn('close','닫기'))
+}
+if(a.startsWith('trade')){let i=+a.slice(5);return modal(itemName(i),cat('','position:static;width:16cqw',i,0)+'<br>별 조각 '+grades[itemGrade(i)].cost+'개로 교환할까?',btn('close','취소')+btn('redeem'+i,'교환','big'))}
+if(a.startsWith('redeem')){let i=+a.slice(6),g=grades[itemGrade(i)]
+if(!g||owned(i)||data.shards<g.cost)return
+if(shopTransaction(()=>{data.shards-=g.cost;data.owned.push(i)})){render();fx('win');modal('교환 완료',itemName(i),btn('close','확인')+btn('wear'+i,'바로 입기','big'))}
+}
+}
+function preview(i){chosen=i;if(i<32)trySuit=i;else tryHat=i-31}
+
+if(data.speed===.8)data.speed=.85
 let saved=true,bank=[],round=null,mode='',topic=0,dialog='',screen='',yearDays=1,tab=0,notice='',shownTip=false,pinSession=false,locked=0,attempts=0
-function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch{saved=false}}
+let stale=false
+window.addEventListener('storage',event=>{
+if(event.key!==key||stale)return
+stale=true;paused=true;song.pause()
+modal('다른 창에서 기록이 바뀌었어요','다른 게임 창을 닫고 최신 기록을 다시 불러와 주세요.',btn('reload','다시 불러오기','big'))
+})
+function save(){if(stale)return;try{localStorage.setItem(key,JSON.stringify(data))}catch{saved=false}}
 function stats(){return data.days[day()]??={time:0,think:0,gems:0,wins:0,correct:0,tries:0,errors:{},right:[0,0,0,0],counts:[0,0,0,0],collisions:0,mastered:0,quests:[0,0,0],prize:false}}
 const uid=(s,t,q,a)=>[s,t,q,a].join('|')
 function loadBank(rows){bank=rows.map(([s,t,q,a,b,h,voice])=>({s,t,q,a,b,h,voice,id:uid(s,t,q,a)}))}
@@ -328,10 +632,10 @@ box.querySelector('input,button')?.focus({preventScroll:true})
 function closeBox(){dialog='';$('#overlay')?.remove();Array.from(stage.children).forEach(c=>c.inert=false)}
 const info=(t,m)=>modal(t,m,btn('close','확인','big'))
 const stars=n=>'<span style="color:#ffdf51">'+('★'.repeat(n))+'</span><span style="color:#9990d8">'+('☆'.repeat(3-n))+'</span>'
-function pause(){if(!round||dialog||round.busy)return;paused=true;music();modal('잠깐 쉬어 가자!','지금까지 푼 문제는 기록에 남아.',go(1,'메뉴로')+btn('restart','다시 시작')+btn('resume','계속하기','big'))}
+function pause(){if(!round||dialog||round.busy)return;round.hold=false;round.press=0;paused=true;music();modal('잠깐 쉬어 가자!','지금까지 푼 문제는 기록에 남아.',go(1,'메뉴로')+btn('restart','다시 시작')+btn('resume','계속하기','big'))}
 function settings(){
 modal('게임 설정','<div class="grid settings">'+row(btn('music','배경음악 '+(data.music?'켜짐':'꺼짐'))+btn('sfx','효과음 '+(data.sfx?'켜짐':'꺼짐')))+
-'<label>달리기 속도　<select id="speed">'+[.8,1,1.2].map((x,i)=>'<option value="'+x+'" '+(x===data.speed?'selected':'')+'>'+['천천히','보통','빠르게'][i]+'</option>').join('')+'</select></label>'+
+'<label>달리기 속도　<select id="speed">'+[.7,.85,1,1.2,1.4,1.6].map((x,i)=>'<option value="'+x+'" '+(x===data.speed?'selected':'')+'>'+['아주 천천히','천천히','기본','빠르게','매우 빠르게','초고속'][i]+' ×'+x+'</option>').join('')+'</select></label>'+
 '<label>난이도　<select id="level">'+['새싹 · 가시 보호','쉬움','보통','어려움','도전 · 3초'].map((x,i)=>'<option value="'+i+'" '+(i===data.level?'selected':'')+'>'+x+'</option>').join('')+'</select></label>도전 외에는 시간이 지나도 기다려 줘.</div>',btn('close','완료','big'))
 }
 const activeBank=()=>pool().filter(q=>q.s===sub&&(topic===3||topic===q.t))
@@ -350,7 +654,7 @@ picked.push(q)
 round={list:picked,i:0,hp:3,correct:0,first:true,gain:0,chain:0,busy:false,errors:[],inv:0,retake:false,shield:0}
 if(data.protect){round.shield=1;data.protect=false}if(data.boost){round.inv=4;data.boost=false}
 if(mode==='review')sub=picked[0].s
-if(mode==='boss'||mode==='review')ask();else route()
+if(mode==='review')ask();else route()
 }
 function record(q,good){
 let d=stats(),a=data.history[q.id]??={row:0,errors:0,total:0,due:day(),level:0}
@@ -366,72 +670,358 @@ data.focus=data.focus.filter(id=>id!==q.id)
 }else{
 a.errors++;a.row=0;a.due=day();d.errors[q.id]=(d.errors[q.id]||0)+1
 }
-if(today()===3&&!d.prize){earn(20);d.prize=true}
+if(today()===3&&!d.prize){earn(100);d.prize=true}
 save()
 }
 function hud(p){
 return '<div class="hud gamehud"><div class="row"><span class="chip">'+subs[sub]+'　'+(round.i+1)+'/'+round.list.length+'</span><span class="chip" id="hearts">'+ic('heart').repeat(round.hp)+'</span></div><div class="mid"><span id="progress">'+p+'%</span><div class="track"><i id="fill" style="width:'+p+'%"></i></div></div><div class="row">'+money()+btn('pause',ic('pause'),'glass','','aria-label="일시 정지"')+'</div></div>'
 }
+
+const themes=[
+['네온 시티','#10103c','#4930ad','#ff8bb6','#44339e','#171648','#6efffe','#fffca3'],
+['꽃비 정원','#4c2165','#ac599c','#ffcfac','#8b428d','#472151','#ff9ce2','#fff0cd'],
+['구름 왕국','#082969','#157dcc','#9bfff7','#527ee2','#262780','#83ffea','#fff8b8'],
+['태고의 숲','#092a56','#057b87','#cef584','#238e88','#073c5c','#67ff95','#fff4a7'],
+['우주 요새','#240d3d','#78245f','#ff7755','#8a2756','#351535','#ff648b','#ffcd67']]
+const mod=(v,n)=>((v%n)+n)%n
+function paintWorld(c,idx,x,t,fever){
+const [,top,mid,base,far,ink,light,sun]=themes[idx]
+const box=(x,y,w,h,f)=>{c.fillStyle=f;c.fillRect(x,y,w,h)}
+function disk(x,y,r,f,ry=r){c.fillStyle=f;c.beginPath();c.ellipse(x,y,r,ry,0,0,7);c.fill()}
+let g=c.createLinearGradient(0,0,0,465);g.addColorStop(0,top);g.addColorStop(.6,mid);g.addColorStop(1,base);box(0,0,1024,576,g)
+c.globalAlpha=.85
+for(let i=0;i<90;i++){let k=mod(187*i-x*.05,1030),j=(i*143)%356;box(k,j,2+(i%3),2+i%3,'#fff');if(i%11===0)box(k-4,j+1,12,1,'#fff')}
+let sx=mod(998-x*.1,1724)-208
+let s=c.createLinearGradient(0,100,0,360);s.addColorStop(0,sun);s.addColorStop(1,base);disk(sx,243,113,s)
+c.strokeStyle=sun;c.lineWidth=2;c.beginPath();c.ellipse(sx,243,202,38,-.3,0,7);c.stroke()
+c.globalAlpha=.7
+for(let i=0;i<8;i++){let j=mod(i*220-x*.25,1760)-270;c.fillStyle=far;c.beginPath();c.moveTo(j-50,470);c.lineTo(j+100,264+(i*73)%110);c.lineTo(j+280,470);c.fill()}
+c.globalAlpha=.95
+for(let i=0;i<19;i++){
+let j=mod(i*84-x*.5,1596)-177,h=300+((i*57)%117)
+if(idx===0||idx===4){
+box(j,h,75,475-h,ink);box(j+12,h-16,43,19,ink);box(j+46,h-44,3,38,ink)
+box(j+8,h+7,3,42,far);box(j+18,h+11,4,18,light);box(j+52,h+14,14,4,far)
+if(idx===4){box(j+26,h+28,30,12,base);box(j,h+48,73,9,far)}
+}else if(idx===1){
+box(j,h,12,175,ink);disk(j,h,55,ink);disk(j-34,h-17,38,'#af4e91');disk(j+23,h-23,45,'#ee82bb');disk(j-2,h-49,39,'#ffb0cf')
+}else if(idx===2){
+disk(j,h,81,'#bdf5ff',35);disk(j+13,h-27,40,'#dcfdff');disk(j-50,h-20,30,'#efffff')
+if(i%3===0){box(j-10,h-103,22,55,far);disk(j,h-102,12,light);box(j+10,h-90,17,29,ink)}
+}else{
+disk(j,h,18,ink,120);disk(j,h,63,ink,36);disk(j+24,h-33,52,'#146665',26)
+if(i%5===0){disk(j+18,h-65,48,ink,28);disk(j+46,h-114,14,ink,60);disk(j+63,h-167,31,ink,15);disk(j+72,h-171,4,sun)}
+}}
+c.globalAlpha=1
+for(let i=0;i<22;i++){let px=mod(i*91-x*1.2,1570)-80,py=112+mod(i*163+t*(idx===1?36:11),341)
+if(idx===1)disk(px,py,6,'#ffdedc',3)
+else box(px,py,fever?85:14,2,fever?'#fffb98':light+'99')}
+}
+
 let run=null,last=0
+const speeds=[330,400,460,530,600]
+const labels={spike:'가시 점프!',double:'긴 점프!',stairs:'계단 점프',pad:'자동 점프대',ring:'공중 링',saw:'회전 톱니',lift:'움직이는 발판',pit:'틈을 건너!',laser:'레이저 점프',flip:'중력 반전',gate:'비행 통과',boost:'질주!',orb:'에너지탄',meteor:'운석',wave:'광선'}
+function charge(amount){round.meter=Math.min(100,(round.meter||0)+amount)}
 function route(){
-const i=round.i
-let obs=[850,1510,2220,2880].map((x,j)=>({x:x+(j?Math.random()*110:0),n:1+Number((j+i)%3===1||data.level>=3),hit:false}))
-let jewels=obs.flatMap(o=>[-110,20,150].map((dx,i)=>({x:o.x+dx,y:i===1?300:348,got:false})))
-run={x:0,y:0,v:0,inv:0,obs,jewels,dist:3420,wait:true,checkpoint:0,buffer:0,jumps:0}
+const r=round,i=r.i,fight=isBoss()
+let base=speeds[data.level]*data.speed,velocity=base*(1+i*.1)
+const bossWaves=[['orb'],['orb','orb'],['wave','wave'],['meteor','orb','meteor'],['orb','wave','meteor','orb']]
+const parts=[
+ ['spike','pad','double','stairs'],['double','ring','pit','saw'],['spike','lift','pit','laser'],['gate','gate','gate','gate'],['flip','double','saw','boost']
+]
+let types=fight&&mode==='boss'?bossWaves[i]:parts[i].slice()
+if(mode==='normal'){
+if(i===0||i===1){if(Math.random()<.5)[types[2],types[3]]=[types[3],types[2]]}
+if(i===2&&Math.random()<.5)types[0]='boost'
+if(i===4)types.push('orb','wave','meteor','orb')
+}
+const beat=.5, gap=beat*(velocity<310?4:velocity>575?2:3)
+const launch=i===0?2:1.5+mod(.47-song.currentTime,beat)
+let obs=types.map((kind,j)=>({kind,t:launch+j*gap,hit:false,done:false,top:j%2===0,phase:Math.random()*6}))
+let jewels=obs.flatMap(o=>[-.29,0,.29].map((d,j)=>({t:o.t+d,h:o.kind==='gate'?(o.top?213:85):o.kind==='boost'?60:[100,175,100][j],got:false})))
+run={base,velocity,obs,jewels,y:0,v:0,inv:0,t:0,dist:obs.at(-1).t+1.04,wait:i===0,jumps:0,buffer:0,flip:false,flight:!fight&&i===3,fight,boost:0,flash:0,tip:fight?'공격을 점프로 피해 봐!':i===3?'누르면 상승 · 놓으면 하강':i===2?'발판과 레이저를 넘어 봐!':'링을 통과해 높이 점프!',scene:0,fever:0,spark:[],bonus:0}
+r.meter??=0;r.hold=false;r.busy=false
+if(i===0&&data.music&&song.readyState>=2){song.currentTime=0}
 page=3;paused=false;render()
 }
 function routeView(){
-return sky()+ '<canvas class="route" width="1536" height="864" aria-label="점프 코스"></canvas>'+cat('runner',art(15,0,11.5,'top:auto;bottom:18%;transform-origin:center;pointer-events:none'))+hud(Math.round(100*round.i/round.list.length))+
-'<div id="routeMsg" class="center" style="top:21%;pointer-events:none"></div>'+center(btn('jump','터치 또는 스페이스로 출발','big','font-size:max(13px,2.1cqw);padding:.6cqw 2cqw'),3)
+let a=run
+return '<canvas class="route" width="1536" height="864" aria-label="점프 코스"></canvas>'+(a.fight?boss().replace('class="art"','class="art villain"').replace('left:63%;top:32%;width:32%','left:76%;top:25%;width:21%'):'')+cat('runner',art(15,0,11,'top:auto;bottom:18%;transform-origin:center;pointer-events:none'))+hud(Math.round(100*round.i/round.list.length))+
+'<div id="routeMsg" class="center" style="pointer-events:none"></div><div class="zone">'+themes[a.fight?4:sub][0]+'</div><div class="fever"><span id="meter"></span><div class="track"><i id="bar"></i></div></div><div class="heat" hidden></div>'+center(btn('jump',a.wait?'터치 또는 스페이스로 출발':a.flight?'꾹 눌러 비행':'점프!','big','font-size:max(13px,2.1cqw);padding:.6cqw 2cqw'),3)
 }
 function sayRun(msg,sec=1.3){run.msg=sec;$('#routeMsg').innerHTML='<span class="chip">'+msg+'</span>'}
 function jump(){
 if(page!==3||paused||dialog)return
-if(run.wait){run.wait=false;$('.stage button[data-act=jump]')?.blur();$('[data-act=jump]').textContent='점프!';sayRun('가시 앞에서 한 번 더 눌러 봐!',2)}
-run.buffer=.14
+if(run.wait){if(data.music&&song.readyState>=2)song.currentTime=.03;run.wait=false;$('[data-act=jump]').textContent='점프!';sayRun(run.fight?'다가오는 공격을 피해 봐!':'가시 앞에서 한 번 더 눌러 봐!',1.4)}
+run.buffer=.16
 }
-function drawRun(dt){
-let a=run,step=dt*data.speed,spd=([275,315,350,385,420][data.level])*(round.inv>0?1.2:1)
-if(!a.wait&&step){
-a.x+=spd*step
-if(a.buffer>0&&a.jumps<2){a.v=735;a.jumps++;a.buffer=0;fx('jump')}
-a.buffer-=step;a.y+=a.v*step;a.v-=1590*step
-if(a.y<0){a.y=0;a.v=0;a.jumps=0}
-if(a.y>311){a.y=311;a.v=Math.min(0,a.v)}
-a.inv-=step;round.inv-=step
-if(a.msg>0&&(a.msg-=step)<=0)$('#routeMsg').innerHTML=''
-if(a.x>1600&&!a.checkpoint){a.checkpoint=1600;sayRun('✓ 체크포인트')}
-for(let o of a.obs){
-let dx=o.x-a.x
-if(!o.hit&&dx<234&&dx+o.n*48>186&&a.y<43&&a.inv<=0&&round.inv<=0&&data.level>0){
-o.hit=true;stats().collisions++;fx('hit');a.inv=1.4
-if(round.shield){round.shield--;sayRun('보호막이 막아 줬어!')}
-else if(--round.hp<1){round.hp=3;a.x=a.checkpoint;a.y=0;a.v=0;a.inv=2;sayRun('다시 출발! 하트 충전')}
-else sayRun('괜찮아! 두 번 점프도 돼.')
+const ground=470
+function fxBurst(a,x,h,color){
+for(let i=0;i<11;i++)a.spark.push({x,h,v:Math.random()*350-190,w:Math.random()*430-120,c:color,l:.45})
+}
+function collide(a,o){
+if(o.hit||a.inv>0||round.inv>0||a.fever>0||data.level===0)return
+o.hit=true;stats().collisions++;fx('hit');a.inv=1.1
+if(round.shield){round.shield--;sayRun('보호막으로 막았어!')}
+else if(--round.hp<1){round.hp=3;a.inv=2;sayRun('하트 충전! 계속 달려 봐.')}
+else sayRun(a.flight?'꾹 누르면 올라가!':'공중에서 한 번 더 점프!',.9)
 $('#hearts').innerHTML=ic('heart').repeat(round.hp);save()
+}
+function boostFever(a){
+round.meter=0;a.fever=7;a.nextCoin=.85;a.bonus=0;a.ramp=0;fx('win')
+sayRun('피버타임! 무적 · 자석 · 다이아 2배',2)
+$('.heat').hidden=false;song.volume=.30
+}
+function advance(a,dt){
+const r=round
+if(a.msg>0&&(a.msg-=dt)<=0)$('#routeMsg').innerHTML=''
+if(a.inv>0)a.inv-=dt
+if(r.inv>0)r.inv-=dt
+if(a.boost>0)a.boost-=dt
+if(a.flash>0)a.flash-=dt
+if(r.meter>=100&&!a.fever&&mode==='normal'&&(!a.fight||a.t<.1))boostFever(a)
+if(a.fever>0){
+a.fever=Math.max(0,a.fever-dt);a.scene+=a.base*1.6*dt
+if(7-a.fever>=a.nextCoin){
+a.nextCoin+=.45;a.bonus+=2;earn(2);$('#cash').textContent=data.gems;fx('pick');fxBurst(a,210,a.y+54,'#aaffff')
+}
+if(!a.fever){$('.heat').hidden=true;song.volume=.22;a.inv=1;sayRun('피버 보너스 +'+a.bonus,1.2);save()}
+}else{
+let speed=a.boost>0?1.5:1
+if(a.dist-a.t<.43)speed*=.7
+a.t+=dt*speed;a.scene+=a.velocity*dt*speed
+}
+if(a.flight){
+a.v=Math.max(-390,Math.min(390,a.v+(r.hold?1550:-1300)*dt))
+a.y=Math.max(0,Math.min(288,a.y+a.v*dt));if(a.y===0||a.y===288)a.v=0
+}else{
+if(a.buffer>0&&a.jumps<2){a.v=790;a.jumps++;a.buffer=0;fx('jump')}
+a.buffer-=dt;a.y+=a.v*dt;a.v-=1700*dt
+if(a.y<0){a.y=0;a.v=0;a.jumps=0}
+if(a.y>beforeTop(a)){a.y=beforeTop(a);a.v=Math.min(0,a.v)}
+}
+if(a.fever>0)return
+if(a.flip&&a.t>5.65){a.flip=false;a.y=Math.max(0,214-a.y);a.v=-a.v;a.inv=1.04;sayRun('중력 복귀!',.75)}
+for(const o of a.obs){
+const eta=o.t-a.t,dx=eta*a.velocity,k=o.kind
+if(eta<.91&&!o.shown&&eta>0){o.shown=true
+if(['flip','gate','pit','laser','ring','boost','pad','meteor','wave'].includes(k))sayRun(k==='gate'?(o.top?'위로 날아 봐!':'아래로 내려가!'):labels[k],.94)
+}
+if(o.done)continue
+let reach=k==='pit'?56:k==='double'||k==='stairs'?64:k==='lift'?73:39
+if(Math.abs(dx)<reach){
+if(k==='flip'&&!o.used){o.used=true;a.flip=true;a.y=0;a.v=0;a.jumps=0;fx('jump')}
+if(k==='boost'&&!o.used){o.used=true;a.boost=1;a.inv=.65;fx('win')}
+if(k==='pad'&&!o.used&&a.y<42){o.used=true;a.v=912;a.jumps=1;fx('jump')}
+if(k==='ring'&&!o.used&&a.y>55&&a.y<200){o.used=true;a.v=560;a.jumps=1;fx('jump')}
+if(k==='gate'&&(o.top?a.y<119:a.y>151))collide(a,o)
+if(['spike','double','saw','pit','laser','orb','wave','meteor'].includes(k)){
+let height=({spike:42,double:46,saw:62,pit:7,laser:58,wave:52,orb:63,meteor:58})[k]
+if(a.y<height&&(k!=='meteor'||Math.abs(eta)<.07))collide(a,o)
+}
+if(k==='lift'||k==='stairs'){
+const h=k==='lift'?92+Math.sin(a.t*3+o.phase)*38:dx>23?37:dx>-23?71:104
+if(a.v<=0&&a.y>=h-19&&a.y<h+1){a.y=h;a.v=0;a.jumps=0}
+else if(a.y<h-19&&k==='stairs'&&!o.used){collide(a,o);o.used=true}
 }}
-for(let j of a.jewels)if(!j.got&&Math.abs(j.x-a.x-210)<58&&Math.abs(j.y-(420-a.y))<65){j.got=true;earn(1);fx('pick');$('#cash').textContent=data.gems;save()}
-if(a.x>a.dist){ask();return}
+if(dx<-reach){o.done=true;if(!o.hit&&!a.fight)charge(5)}
 }
-const canvas=$('canvas'),c=canvas.getContext('2d')
-c.setTransform(1.5,0,0,1.5,0,0);c.clearRect(0,0,1024,576)
+for(let j of a.jewels){
+if(j.got)continue
+let dx=(j.t-a.t)*a.velocity
+if(Math.abs(dx)<53&&Math.abs(j.h-54-a.y)<65){
+j.got=true;earn(1);if(!a.fight)charge(2);fx('pick');$('#cash').textContent=data.gems;fxBurst(a,210,a.y+54,'#79ffff')
+}}
+if(a.t>=a.dist&&!(r.meter>=100&&mode==='normal'&&!a.fight)){song.volume=.22;r.hold=false;save();ask()}
+}
+const beforeTop=a=>a.flip?242:298
+function drawRun(dt){
+let a=run
+if(!a.wait&&dt)advance(a,dt)
+if(page!==3)return
+const c=$('canvas').getContext('2d')
+c.setTransform(1.5,0,0,1.5,0,0);const idx=a.fight?4:sub
+paintWorld(c,idx,a.scene,a.t,a.fever)
+const [,,,,far,ink,light]=themes[idx]
+const box=(x,y,w,h,f)=>{c.fillStyle=f;c.fillRect(x,y,w,h)}
+function disk(x,y,r,f,line=null,w=3){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=f;c.fill();if(line){c.strokeStyle=line;c.lineWidth=w;c.stroke()}}
 function poly(points,fill,stroke='',width=3){c.beginPath();points.forEach(([x,y])=>c.lineTo(x,y));c.closePath();c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke()}}
-c.fillStyle='#0f1036';c.fillRect(0,474,1024,102)
-for(let x=-(a.x%55);x<1024;x+=55){c.fillStyle='#383576';c.fillRect(x,491,52,52);poly([[x,491],[x+52,542],[x,542]],'#201d51')}
-;['#d0ffff','#35ffe0','#167bbc'].forEach((color,i)=>{c.fillStyle=color;c.fillRect(0,470+i*6,1024,6)})
-for(let o of a.obs)for(let k=0;k<o.n;k++){let x=o.x-a.x+k*48;poly([[x,469],[x+24,410],[x+48,469]],o.hit?'#8969a8':'#ff3772','#211542',5);poly([[x+6,464],[x+24,419],[x+23,451]],'#ffcddf')}
-for(let j of a.jewels){if(j.got)continue;let x=j.x-a.x,y=j.y+4*Math.sin(a.x/100);poly([[x-18,y-5],[x-9,y-16],[x+10,y-16],[x+18,y-5],[x,y+16]],'#17bfff','#cdffff');poly([[x-9,y-5],[x,y-16],[x+8,y-5],[x,y+14]],'#85fff9')}
-for(let i=0;i<4;i++){c.fillStyle=['#fff5a9','#ff765c','#ff62ca','#68ffec'][i];c.fillRect(35+i*16,406-a.y+i*7,158-i*16,5)}
-if(a.dist-a.x<810){let x=a.dist-a.x+210;c.beginPath();c.ellipse(x,378,35,90,0,0,7);c.strokeStyle='#80ffec';c.lineWidth=9;c.stroke()}
-const runner=$('.runner');runner.style.bottom=(18.2+a.y/5.76)+'%';runner.style.transform='rotate('+(a.y?Math.min(30,Math.max(-20,-a.v/24)):Math.sin(a.x/18)*5)+'deg)';runner.style.opacity=a.inv>0?.65:1
-let pct=Math.floor((round.i+.8*a.x/a.dist)/round.list.length*100)
-$('#progress').textContent=pct+'%';$('#fill').style.width=pct+'%'
+function gem(x,y,r=1){
+c.save();c.translate(x,y);c.scale(r,r)
+poly([[-18,-5],[-9,-16],[10,-16],[18,-5],[0,16]],'#17bfff','#cdffff');poly([[-9,-5],[0,-16],[8,-5],[0,14]],'#85fff9');c.restore()}
+function floorAt(x,w,h=470){
+box(x,h,w,118,ink);for(let i=x;i<x+w-2;i+=54){let z=Math.min(50,x+w-i);box(i,h+16,z,48,far);poly([[i,h+16],[i+z,h+64],[i,h+64]],ink)}
+box(x,h,w,14,light);box(x,h,w,5,'#fff')}
+c.save()
+if(a.flip){box(0,470,1024,106,ink);box(0,470,1024,4,light);c.translate(0,620);c.scale(1,-1)}
+const ox=o=>210+(o.t-a.t)*a.velocity
+let pit=a.obs.find(o=>o.kind==='pit'&&ox(o)>-100&&ox(o)<1124)
+if(!pit||a.fever)floorAt(-a.scene%54,1130)
+else{let p=ox(pit);floorAt(-a.scene%54,p-65+a.scene%54);floorAt(p+65,1150-p)}
+if(!a.fever)for(const o of a.obs){
+const x=ox(o),k=o.kind
+if(x<-120||x>1160)continue
+c.save();c.translate(x,470)
+if(o.hit)c.globalAlpha=.48
+if(k==='double'||k==='spike'){
+let n=k==='double'?3:1
+for(let j=0;j<n;j++){let u=(j-(n-1)/2)*42
+poly([[u-23,0],[u,-58],[u+23,0]],'#ff407b','#250e42',5);poly([[u-16,-6],[u,-48],[u-2,-17]],'#ffd3eb')}
+}else if(k==='stairs'){for(let j=0;j<3;j++)floorAt(-69+46*j,46,-(j+1)*35)}
+else if(k==='lift'){let h=92+Math.sin(a.t*3+o.phase)*38;box(-80,-h,160,21,ink);box(-80,-h,160,9,'#ffff73');box(-62,-h+12,124,5,light)}
+else if(k==='pad'){box(-45,-13,90,12,'#ffb038');poly([[-40,-12],[0,-48],[40,-12]],'#fff796','#ff8d21',5)}
+else if(k==='ring'){disk(0,-184,48,'#ffffff25','#fba02a',13);disk(0,-184,38,'#ffffff00','#fffe96',4);poly([[-15,-182],[0,-200],[15,-182]],'#fff8b7')}
+else if(k==='saw'){
+c.translate(0,-34);c.rotate(a.t*6);poly(Array.from({length:24},(_,i)=>[Math.cos(i*Math.PI/12)*(i%2?31:49),Math.sin(i*Math.PI/12)*(i%2?31:49)]),'#fb6499','#331348',4);disk(0,0,19,'#74244d','#fff3d1',4)}
+else if(k==='pit'){poly([[-69,-6],[-69,-30],[-40,-18]],'#ffe558');box(-65,60,130,6,'#ff3877')}
+else if(k==='gate'){
+let low=o.top?117:0,high=o.top?375:255
+box(-18,-low,36,low,'#ff4c86');box(-18,-400,36,400-high,'#ff4c86')
+box(-21,-high,42,9,'#fff2be');box(-21,-low,42,9,'#fff2be')
+}else if(k==='boost'||k==='flip'){
+c.strokeStyle=k==='boost'?'#feff56':'#ec81ff';c.lineWidth=12;c.beginPath();c.ellipse(0,-146,38,137,0,0,7);c.stroke()
+c.font='bold 42px sans-serif';c.fillStyle='#fff';c.fillText(k==='boost'?'»':'↕',-16,-133)
+}else if(k==='orb'||k==='meteor'){
+let y=k==='orb'?-42:-39-Math.max(0,(o.t-a.t))*346
+poly([[0,y-21],[0,y+21],[k==='orb'?117:82,k==='orb'?y:y-85]],'#ff696a')
+disk(0,y,32,'#f44c5f','#ffbe60',7);disk(-4,y,15,'#fffdb3')
+}else if(k==='laser'||k==='wave'){
+let lit=Math.abs(o.t-a.t)<.5
+box(-24,-74,48,74,ink);box(-14,-68,28,62,lit?'#ff387b':'#9f69c6');box(-4,-68,8,62,'#fff4c7');if(lit)box(-35,-14,70,9,'#ff98cf')
 }
+c.restore()
+}
+if(!a.fever)for(let j of a.jewels){if(!j.got&&ox(j)>-30&&ox(j)<1050)gem(ox(j),470-j.h,.85)}
+if(a.fever){
+for(let i=0;i<5;i++){
+let dx=(a.nextCoin+.45*i-(7-a.fever))*a.base*1.6
+if(dx>0&&dx<840)gem(210+dx,415-a.y+Math.sin(dx/90)*Math.min(110,dx*.5),1.13)}
+let dx=mod(-a.scene,325)-55
+for(let j=dx;j<1080;j+=325){if(j>215)poly([[j-25,0+469],[j,418],[j+25,469]],'#ff6381','#261636',5);else if(j>110)for(let k=0;k<6;k++)box(j+k*12,425-Math.sin(k)*36,9,8,'#ff8d53')}
+}
+const cols=a.fever?['#ff616d','#ffa433','#ffee5a','#6bff9f','#59e5ff','#bf75ff']:suit>=13?[clothes[suit][3],clothes[suit][1],clothes[suit][2]]:['#fff5a9','#ff765c','#ff62ca','#68ffec']
+for(let i=0;i<cols.length;i++){
+let z=a.fever?0:30+i*13,baseY=399-a.y+i*7
+c.beginPath();c.moveTo(186,baseY);c.quadraticCurveTo(104,baseY,z,baseY+Math.max(-42,Math.min(42,a.v/10)));c.lineWidth=a.fever?8:5;c.strokeStyle=cols[i];c.stroke()
+}
+if(a.flight){
+c.fillStyle='#fffbaf';c.beginPath();c.moveTo(140,389-a.y);c.lineTo(161,436-a.y);c.lineTo(83,415-a.y);c.fill()
+}
+if(suit>=13)for(let i=0;i<11;i++){
+let p=mod(a.scene*1.2+i*34,180);disk(185-p,418-a.y+Math.sin(i*37+p*.015)*(20+p*.18),3+i%3,cols[i%cols.length])}
+for(let s of a.spark){s.x+=s.v*dt;s.h+=s.w*dt;s.l-=dt;box(s.x,470-s.h,5,5,s.c)}
+a.spark=a.spark.filter(s=>s.l>0)
+c.restore()
+let runner=$('.runner')
+runner.style.bottom=(a.flip?(576-150-a.y)/5.76-100*runner.clientHeight/Math.max(1,stage.clientHeight):18.3+a.y/5.76)+'%'
+runner.style.transform='scaleY('+(a.flip?-1:1)+') rotate('+(a.y?Math.min(26,Math.max(-20,-a.v/28)):Math.sin(a.scene/23)*5)+'deg)'
+runner.style.opacity=a.inv>0?.67:1
+let pct=Math.floor((round.i+.8*Math.min(1,a.t/a.dist))/round.list.length*100)
+$('#progress').textContent=pct+'%';$('#fill').style.width=pct+'%'
+$('#meter').textContent=a.fever?'FEVER '+Math.ceil(a.fever)+'초':a.fight&&!a.fever?'보스 '+(100-round.i*20)+'%':'FEVER '+round.meter+'%'
+$('#bar').style.width=(a.fever?a.fever/7*100:a.fight?100-round.i*20:round.meter)+'%'
+}
+
+function prepareQuiz(){
+let r=round
+r.readyAt=performance.now()+120;r.wasReview=wrong(r.q)||focused(r.q);r.press=0;r.aim=null;r.dragY=null;r.hold=false
+if(isBoss())return
+const n=r.i%4
+if(n===1||n===2){
+let hub=$('#time').parentElement
+hub.insertAdjacentHTML('afterbegin',btn('power',n===1?'↕ 끌어 모으기':'꾹 눌러 점프','glass','touch-action:none'))
+if(n===1){
+$('.answers').querySelectorAll('button').forEach((b,i)=>{b.insertAdjacentHTML('beforeend','<span style="position:absolute;right:12%;font-size:.6em">'+ic('gem')+'</span>')})
+$('.hint').textContent='위아래로 끌어 보석을 골라 봐!'
+}else $('.hint').textContent='짧게 아래로, 길게 위로 점프!'
+}
+}
+function aimAt(i){
+let pilot=$('.pilot');if(!pilot)return
+round.aim=i
+pilot.style.transition='bottom .12s'
+pilot.style.bottom=(i===0?'42%':i===1?'17%':'24%')
+for(let j=0;j<2;j++)$('[data-act=ans'+j+']').style.outline=j===i?'solid .5cqw #fff':''
+}
+function stopAim(cancel){
+if(!round?.press)return
+let dest=round.aim;round.press=0
+if(!cancel&&dest!==null&&!dialog)answer(dest)
+}
+function motionChoice(dt){
+let r=round
+if(r.press&&r.i%4===2)aimAt(performance.now()-r.press>=420?0:1)
+if(r.i%4===3&&!isBoss()&&r.flight){
+r.fly=Math.max(0,Math.min(100,r.fly+(r.hold?1:-1)*dt*105));$('.pilot').style.bottom=(17+r.fly*.31)+'%';$('.pilot').style.left=(15+r.flight*22)+'%';r.flight+=dt
+if(r.flight>1.65){r.flight=0;if(Math.abs(r.fly-50)>16)answer(r.fly>50?0:1);else{$('.pilot').style.left='15%';r.fly=50}}}
+}
+stage.addEventListener('pointermove',e=>{
+if(!round?.press||page!==4||round.i%4!==1||dialog)return
+let delta=e.clientY-round.dragY
+aimAt(Math.abs(delta)<10?null:delta>0?1:0)
+})
+window.addEventListener('pointerup',()=>stopAim(false))
+window.addEventListener('pointercancel',()=>stopAim(true))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 const isBoss=()=>mode==='boss'||(mode==='normal'&&round.i===4)
 function ask(){
-round.flight=0;round.q=round.list[round.i];sub=round.q.s
+round.flight=0;round.q=round.list[round.i];sub=round.q.s;round.press=0
 round.opts=shuffle([round.q.a,round.q.b]);round.seconds=0;round.busy=false;round.hinted=false;round.first=true;round.fly=50;round.hold=false
 page=4;render()
 }
@@ -446,7 +1036,7 @@ return out+hud(p)+center(row(btn('help','힌트')+(q.voice?btn('speak','▶ 듣�
 }
 function answer(i){
 let r=round
-if(!r||page!==4||dialog||r.busy)return
+if(!r||page!==4||dialog||r.busy||performance.now()<r.readyAt)return
 let q=r.q,ok=r.opts[i]===q.a
 if(r.first){record(q,ok);r.first=false;if(ok)r.correct++}
 if(!ok){
@@ -458,30 +1048,37 @@ if(mode==='normal'&&r.i===0)r.list[4]=q
 save()
 modal('다시 해 보자!',esc(q.h)+'<br><strong class="flag">'+esc(q.q)+'　→　'+esc(q.a)+'</strong>'+(r.hp?'':'<br>하트를 채웠어!'),btn('retry','다시 도전','big'));return
 }
-r.busy=true;r.chain++;let bonus=2
-if(r.chain>=3)bonus=4
-if(r.chain===5){r.shield++;r.hp=3}
-if(r.chain>=3)r.inv=3
+r.busy=true
+if(ok)r.chain++
+let bonus=5+(r.chain%3===0?10:0)+(r.wasReview?10:0)
+if(r.chain===5){data.protect=true;r.hp=3}
+if(mode==='normal'&&!isBoss())charge(15+(r.chain===3?20:0)+(r.wasReview?20:0))
 data.combo=(data.combo||0)+1
-if(data.combo===5||data.combo%10===5)data.protect=true
-if(data.combo%10===7)data.boost=true
 if(data.combo%10===0)bonus+=15
-earn(bonus);save();fx('ok')
-const b=isBoss()
+
+
+
+
+
+
+
+
+earn(bonus);save();fx('ok');const b=isBoss()
 let opt=$('[data-act=ans'+i+']')
 opt.style.filter='brightness(1.23)';$('[data-act=ans'+(1-i)+']').style.opacity=.3
 if(b)stage.insertAdjacentHTML('beforeend','<div class="beam"></div>')
 else{const c=$('.pilot');c.style.transition='left .47s ease-in,bottom .42s ease,rotate .44s';c.style.left='53%';c.style.bottom=i?'21%':'50%';c.style.rotate=i?'13deg':'-16deg'}
+if(!b&&r.i%4===2){$('.pilot').animate([{translate:'0 0'},{translate:'0 -11cqw',offset:.5},{translate:'0 0'}],{duration:480,easing:'ease-out'})}
 stage.insertAdjacentHTML('beforeend','<div class="pop" style="left:37%;bottom:15%;color:#fff98c">정답! +'+bonus+' '+(r.chain>1?r.chain+' 콤보!':'')+'</div>')
 setTimeout(()=>{if(round!==r)return;r.busy=false
 if(++r.i>=r.list.length){finish();return}
-if(mode==='normal')route();else ask()
+if(mode!=='review')route();else ask()
 },780)
 }
 function finish(){
 let r=round;r.stars=r.correct===r.list.length?3:r.correct>=.8*r.list.length?2:1
 if(mode!=='review'){let key=sub+'-'+(mode==='boss'?3:topic===3?'mix':topic);data.stars[key]=Math.max(data.stars[key]||0,r.stars)}
-earn(10*r.stars);stats().wins++;data.win++;save();fx('win');page=7;render()
+earn(30+(r.stars===3?30:0)+(mode!=='review'?50:0));stats().wins++;data.win++;save();fx('win');page=7;render()
 }
 let tail=0
 function frame(t){
@@ -494,9 +1091,9 @@ let r=round;r.seconds+=dt
 let rem=[0,10,7,5,3][data.level]-Math.floor(r.seconds)
 $('#time').textContent=rem>0&&!r.hinted?rem+'초':'천천히'
 if(rem<=0&&data.level===4&&!r.hinted){r.hinted=true;modal('잠깐 쉬어 가자','시간이 지나도 오답으로 세지 않아.',btn('close','계속 풀기','big'))}
-if(r.i%4===3&&!isBoss()&&r.flight){
-r.fly=Math.max(0,Math.min(100,r.fly+(r.hold?1:-1)*dt*100));$('.pilot').style.bottom=(17+r.fly*.31)+'%';$('.pilot').style.left=(15+r.flight*22)+'%';r.flight+=dt
-if(r.flight>1.65){r.flight=0;if(Math.abs(r.fly-50)>16)answer(r.fly>50?0:1);else{$('.pilot').style.left='15%';r.fly=50}}}
+motionChoice(dt)
+
+
 }}
 requestAnimationFrame(frame)
 }
@@ -506,7 +1103,7 @@ const sum=(k,i)=>days.reduce((v,d)=>v+(i===undefined?d[k]||0:d[k]?.[i]||0),0),pc
 const err={};for(let d of days)for(let [id,count] of Object.entries(d.errors||{}))err[id]=(err[id]||0)+count
 const most=Object.keys(err).sort((a,b)=>err[b]-err[a]).slice(0,10)
 let out='<div class="rp"><div class="rt">'+row(go(1,ic('home')+' 메뉴')+'<strong>학습 리포트</strong>')+'<div class="tabs">'+['오늘','7일','30일','관리'].map((s,i)=>btn('tab'+i,s,i===tab?'current':'')).join('')+'</div></div>'
-if(tab===3)return out+'<section style="margin-top:2cqw"><h3>학습 범위와 설정</h3><div>'+subs.map((s,i)=>'<label><input type="checkbox" data-set="subjects" value="'+i+'" '+(data.subjects[i]?'checked':'')+'> '+s+'</label>').join('')+'</div><div>'+names[0].map((s,i)=>'<label><input type="checkbox" data-set="active" value="'+i+'" '+(data.active[i]?'checked':'')+'> '+s+'</label>').join('')+'</div><label>별명 <input id="nickname" maxlength="5" style="width:7em" placeholder="별고양이" value="'+esc(data.name)+'"></label><label>하루 권장 시간 <input id="limit" type="number" min="1" max="120" value="'+data.limit+'" style="width:5em"> 분</label>'+btn('limit','저장')+' '+btn('newpin',data.pin?'PIN 변경':'PIN 설정')+'<br><small>이 브라우저에만 기록됩니다. PIN은 메뉴 열람용입니다.</small></section><section><h3>문제은행 · '+bank.length+'문제</h3><div id="syncNote">'+esc(notice||data.source)+'</div><p>비공개 문제표에서 파일 → 다운로드 → CSV를 선택해 주세요. 선택한 파일은 이 브라우저에서만 읽습니다.</p><label>문제표 CSV 불러오기 <input type="file" accept=".csv,text/csv" id="csv"></label><div class="drow">'+btn('sample','기본 CSV 저장')+btn('builtin','기본 문제로 되돌리기')+'</div></section><section><h3>학습 기록 이동</h3>'+btn('export','백업 저장')+' <label>다른 기기에서 복원 <input id="restore" type="file" accept=".json"></label><br><small>백업에는 학습 기록이 들어 있습니다. 개인 기기에 보관하세요.</small></section></div>'
+if(tab===3)return out+'<section style="margin-top:2cqw"><h3>학습 범위와 설정</h3><div>'+subs.map((s,i)=>'<label><input type="checkbox" data-set="subjects" value="'+i+'" '+(data.subjects[i]?'checked':'')+'> '+s+'</label>').join('')+'</div><div>'+names[0].map((s,i)=>'<label><input type="checkbox" data-set="active" value="'+i+'" '+(data.active[i]?'checked':'')+'> '+s+'</label>').join('')+'</div><label>별명 <input id="nickname" maxlength="5" style="width:7em" placeholder="별고양이" value="'+esc(data.name)+'"></label><label>하루 뽑기 한도 <select id="drawLimit">'+Array.from({length:6},(_,i)=>'<option value="'+i+'" '+(i===data.drawLimit?'selected':'')+'>'+(i?i+'회':'사용 안 함')+'</option>').join('')+'</select></label><label>하루 권장 시간 <input id="limit" type="number" min="1" max="120" value="'+data.limit+'" style="width:5em"> 분</label>'+btn('limit','저장')+' '+btn('newpin',data.pin?'PIN 변경':'PIN 설정')+'<br><small>이 브라우저에만 기록됩니다. PIN은 메뉴 열람용입니다.</small></section><section><h3>문제은행 · '+bank.length+'문제</h3><div id="syncNote">'+esc(notice||data.source)+'</div><p>비공개 문제표에서 파일 → 다운로드 → CSV를 선택해 주세요. 선택한 파일은 이 브라우저에서만 읽습니다.</p><label>문제표 CSV 불러오기 <input type="file" accept=".csv,text/csv" id="csv"></label><div class="drow">'+btn('sample','기본 CSV 저장')+btn('builtin','기본 문제로 되돌리기')+'</div></section><section><h3>학습 기록 이동</h3>'+btn('export','백업 저장')+' <label>다른 기기에서 복원 <input id="restore" type="file" accept=".json"></label><br><small>백업에는 학습 기록이 들어 있습니다. 개인 기기에 보관하세요.</small></section></div>'
 let minutes=n=>Math.floor(n/60)+'분 '+n%60+'초'
 out+='<div class="numbers">'+[['게임 시간',minutes(sum('time'))],['푼 문제',sum('tries')+'문제'],['정답률',pct(sum('correct'),sum('tries'))],['새로 익힌 문제',sum('mastered')+'문제']].map(([s,v])=>'<section>'+s+'<strong>'+v+'</strong></section>').join('')+'</div><div class="details"><section><h3>교과별 정답률</h3>'+subs.map((s,i)=>{let n=sum('right',i),d=sum('counts',i);return '<div class="drow">'+s+' <small>'+n+'/'+d+'</small><div class="track"><i style="width:'+(d?n/d*100:0)+'%;background:'+['#178cb5','#cd5997','#e09922','#705ade'][i]+'"></i></div><b>'+pct(n,d)+'</b></div>'}).join('')+'<small>조작 실수 '+sum('collisions')+'회는 오답에서 제외했어요.</small></section><section><h3>다시 풀어 볼 문제</h3>'+(most.map((id,i)=>{let [s,t,q,a]=id.split('|');return '<div class="drow"><span>'+esc(q)+' → '+esc(a)+'</span><small>'+err[id]+'회</small>'+btn('focus'+i,focused({id})?'✓ 복습 중':'복습 추가')+'</div>'}).join('')||'아직 오답이 없어요.')+'</section></div>'
 out+='<div class="rt"><small>문제 풀이 '+minutes(sum('think'))+'　·　평균 '+(sum('tries')?(sum('think')/sum('tries')).toFixed(1)+'초':'—')+'　·　완주 '+sum('wins')+'회</small>'+btn('download','리포트 저장')+'</div>'
@@ -567,25 +1164,27 @@ if(n!==8)pinSession=false
 if(n===2)mode='normal'
 if(n===5){mode='boss';n=2}
 if(n===1||n===2||n===0)round=null
+if(n===6)openStore()
 if(n===9&&!shownTip&&stats().time>=data.limit*60){shownTip=true;info('잠시 쉬어 갈까?','오늘 권장 시간 '+data.limit+'분이 지났어. 눈을 쉬게 해 줘.');return}
 page=n;paused=false;render()
 }
 function render(){
-dialog='';music();stage.className='stage'+([3,4].includes(page)?' play':'')
+dialog='';if(page!==3)song.volume=.22;music();stage.className='stage'+([3,4].includes(page)?' play':'')
 let out=page===3?routeView():page===4?quiz():page===8?report():sky()
 if([2,6,7,9].includes(page))out+='<div class="shade"></div>'
-if(page===0)out+=lane(trails(705,244)+platform(665,452,380)+spikes(936,452,2)+platform(-5,517,293)+jewel(42,412,31)+jewel(96,442,31)+jewel(156,465,31)+star(886,74,17)+star(620,139,9))+cat('hero')+logo()+'<div class="subtitle">'+esc(data.name||'별고양이')+'의 우주 대모험</div>'+go(1,ic('play')+'시작하기','big titleplay')
-if(page===1)out+='<div class="shade" style="background:linear-gradient(90deg,transparent 20%,#100d4caa 80%)"></div><div class="bar"><div class="row"><span class="chip">'+ic('star')+' '+esc(data.name||'별고양이')+'　Lv. '+(1+Math.floor(data.win/3))+'</span>'+money()+'</div>'+row(btn('settings','설정')+go(8,ic('lock')+' 부모님'))+'</div>'+pad(6,73,34)+cat('',art(8,27,31,'top:auto;bottom:21%;rotate:-8deg'))+
-'<div style="'+art(45,23,49)+';text-shadow:0 .2cqw .3cqw #100947"><div class="tag">우주 정거장　01</div><div class="head" style="text-shadow:0 .23cqw .45cqw #160d39;font-size:4.2cqw;margin:.5cqw 0 2cqw">어디로 갈까?</div>'+go(2,ic('play')+' 모험 시작','big','width:100%')+'<div class="row" style="margin-top:2.2cqw">'+go(6,'꾸미기','glass','flex:1;padding:1.4cqw 0')+btn('practice','오답 복습','glass','flex:1;padding:1.4cqw 0')+go(5,'보스 도전','glass','flex:1;padding:1.4cqw 0')+'</div></div>'+
+if(page===0)out+=lane(trails(705,244)+platform(665,452,380)+spikes(936,452,2)+platform(-5,517,293)+jewel(42,412,31)+jewel(96,442,31)+jewel(156,465,31)+star(886,74,17)+star(620,139,9))+cat('hero',data.hat?'top:17%;width:30%':'')+logo()+'<div class="subtitle">'+esc(data.name||'별고양이')+'의 우주 대모험</div>'+go(1,ic('play')+'시작하기','big titleplay')
+if(page===1)out+='<div class="shade" style="background:linear-gradient(90deg,transparent 20%,#100d4caa 80%)"></div><div class="bar"><div class="row"><span class="chip">'+ic('star')+' '+esc(data.name||'별고양이')+'　Lv. '+(1+Math.floor(data.win/3))+'</span>'+money()+'</div>'+row(btn('settings','설정')+go(8,ic('lock')+' 부모님'))+'</div>'+pad(6,73,34)+cat('',art(8,27,29,'top:auto;bottom:21%;rotate:-8deg'))+
+'<div style="'+art(45,23,49)+';text-shadow:0 .2cqw .3cqw #100947"><div class="tag">우주 정거장　2.0</div><div class="head" style="text-shadow:0 .23cqw .45cqw #160d39;font-size:4.2cqw;margin:.5cqw 0 2cqw">어디로 갈까?</div>'+go(2,ic('play')+' 모험 시작','big','width:100%')+'<div class="row" style="margin-top:2.2cqw">'+go(6,'우주 상점','glass store-entry','flex:1;padding:1.4cqw 0')+btn('practice','오답 복습','glass','flex:1;padding:1.4cqw 0')+go(5,'보스 도전','glass','flex:1;padding:1.4cqw 0')+'</div></div>'+
 center(btn('quest',ic('star')+' 오늘의 미션　'+today()+' / 3'),5)
 if(page===2)out+=headerBar(mode==='boss'?'보스 선택':'월드 선택')+'<div class="worlds">'+subs.map((n,i)=>btn('sub'+i,'<b>WORLD 0'+(i+1)+'</b>'+planet(i)+'<strong>'+n+'</strong><span>'+(pool().some(q=>q.s===i)?['곱셈까지','낱말과 맞춤법','기초 낱말','동식물'][i]:'쉬는 중')+'</span>','world','--hue:'+hue[i])).join('')+'</div>'
 
 if(page===9)out+=headerBar(subs[sub]+' 코스',money(),2)+'<div class="grid list">'+names[sub].concat('모두 섞기').map((s,i)=>btn('topic'+i,'<span>'+s+'</span>'+stars(data.stars[sub+'-'+(i===3?'mix':i)]||0),'glass','',pool().some(q=>q.s===sub&&(i===3||q.t===i))?'':'disabled')).join('')+'</div>'+center('<span class="text">가시 앞에서 점프! 공중에서 한 번 더 뛸 수 있어.</span>',4)
-if(page===6)out+=headerBar('캐릭터 꾸미기')+pad(5,74,35)+cat('',art(7,23,31,'rotate:-6deg'))+'<div class="ward">'+clothes.map(([n],i)=>btn('suit'+i,cat('','position:static',i)+n+'<span>'+(suit===i?'✓ 착용 중':data.owned.includes(i)?'입기':ic('gem')+i*100)+'</span>','suit','','aria-pressed="'+(suit===i)+'"')).join('')+go(1,'이대로 출발!','big','width:100%')+'</div>'
-if(page===7)out+=lane(rep(64,i=>'<path transform="translate('+(i*263%1024)+' '+(i*147%576)+') rotate('+i*139+')" d="M0 0h6v14h-6Z" fill="'+hue[i%4]+'"/>'))+cat('hero',art(4,25,34,'rotate:-11deg'))+'<div class="pbox fade" style="'+art(39,10,55)+';text-align:center;padding:3cqw 1cqw"><div class="tag">'+(mode==='review'?'오답 복습':subs[sub])+'</div><div class="head" style="font-size:4.4cqw">스테이지 완료!</div><div style="font-size:7cqw">'+stars(round.stars)+'</div><div>첫 도전 '+round.correct+' / '+round.list.length+' 정답　'+ic('gem')+' +'+round.gain+'</div><div class="row" style="margin:3cqw 0 1.5cqw">'+go(1,'메뉴')+btn('restart','한 번 더','big')+'</div></div>'
+if(page===6)out+=shop()
+if(page===7)out+=lane(rep(64,i=>'<path transform="translate('+(i*263%1024)+' '+(i*147%576)+') rotate('+i*139+')" d="M0 0h6v14h-6Z" fill="'+hue[i%4]+'"/>'))+cat('hero',art(4,25,34,'rotate:-11deg'))+'<div class="pbox fade" style="'+art(39,10,55)+';text-align:center;padding:3cqw 1cqw"><div class="tag">'+(mode==='review'?'오답 복습':subs[sub])+'</div><div class="head" style="font-size:4.4cqw">스테이지 완료!</div><div style="font-size:7cqw">'+stars(round.stars)+'</div><div>첫 도전 '+round.correct+' / '+round.list.length+' 정답　'+ic('gem')+' +'+round.gain+'</div><div class="row" style="margin:3cqw 0 1.5cqw">'+go(1,'메뉴')+go(6,'상점')+btn('restart','한 번 더','big')+'</div></div>'
 stage.innerHTML=out
-if(page===3){drawRun(0);sayRun('가시를 피하고 보석을 모아 봐!',2)}
+if(page===3){drawRun(0);sayRun(run.wait?'화면을 누르면 출발!':run.tip,1.2)}
 if(page===4&&round.q.voice&&round.i===3)speak()
+if(page===4)prepareQuiz()
 if(!saved&&page===1)info('저장 공간 확인','이 환경에서는 기록이 저장되지 않아요.')
 }
 function playCourse(next){
@@ -596,6 +1195,7 @@ if(mode==='boss'){topic=3;start('boss')}else changePage(9)
 stage.addEventListener('click',e=>{
 let b=e.target.closest('button');if(!b||b.disabled||dialog&&!b.closest('#overlay'))return
 let a=b.dataset.act;audioOn();if(!a.startsWith('ans'))fx('tap')
+if(a==='reload')return location.reload();if(stale)return
 if(a.startsWith('go'))return changePage(+a.slice(2))
 if(a.startsWith('sub'))return playCourse(+a.slice(3))
 if(a.startsWith('topic')){topic=+a.slice(5);return start('normal')}
@@ -603,37 +1203,37 @@ if(a==='jump'&&e.detail===0)return jump()
 if(a.startsWith('ans'))return answer(+a.slice(3))
 if(a.startsWith('tab')){tab=+a.slice(3);yearDays=[1,7,30,1][tab];return render()}
 if(a.startsWith('focus')){let k=screen[+a.slice(5)];if(data.focus.includes(k))data.focus=data.focus.filter(x=>x!==k);else data.focus.push(k);save();return render()}
-if(a.startsWith('suit')||a.startsWith('buy')){
-let i=+a.slice(-1)
-if(!data.owned.includes(i)){
-if(data.gems<i*100)return info('보석을 더 모아 봐!',(i*100-data.gems)+'개가 더 필요해.')
-if(a.startsWith('suit'))return modal(clothes[i][0],'보석 '+i*100+'개로 이 우주복을 살까?',btn('close','취소')+btn('buy'+i,'구매','big'))
-data.gems-=i*100;data.owned.push(i)
-}
-data.suit=suit=i;save();return render()
-}
+if(page===6){if(a==='close')return render();return storeClick(a)}
+
+
+
+
+
+
+
+
 switch(a){
 case 'restart':closeBox();paused=false;if(mode==='review'&&!pool().some(q=>wrong(q)||focused(q)))return changePage(1);return start(mode)
 case 'practice':return start('review')
-case 'quest':return info('오늘의 미션',['문제 5개 맞히기','수학 3개 맞히기','오답 1개 다시 맞히기'].map((s,i)=>s+'　'+Math.min(stats().quests[i],[5,3,1][i])+' / '+[5,3,1][i]).join('<br>')+'<br>'+ (stats().prize?'보석 20개를 받았어!':'모두 완료하면 보석 20개!'))
+case 'quest':return info('오늘의 미션',['문제 5개 맞히기','수학 3개 맞히기','오답 1개 다시 맞히기'].map((s,i)=>s+'　'+Math.min(stats().quests[i],[5,3,1][i])+' / '+[5,3,1][i]).join('<br>')+'<br>'+ (stats().prize?'보석 100개를 받았어!':'모두 완료하면 보석 100개!'))
 case 'close':return closeBox()
 case 'help':if(round.busy)return;round.hinted=true;return info('생각 힌트',esc(round.q.h))
 case 'speak':return speak()
 case 'pause':return pause()
 case 'resume':paused=false;closeBox();music();return
-case 'retry':if(!round.hp)round.hp=3;round.seconds=0;round.hinted=true;round.flight=0;round.opts=shuffle(round.opts);return render()
+case 'retry':if(!round.hp)round.hp=3;round.seconds=0;round.hinted=true;round.press=0;round.hold=false;round.flight=0;round.opts=shuffle(round.opts);return render()
 case 'settings':return settings()
 case 'music':case 'sfx':data[a]=!data[a];save();music();return settings()
 case 'newpin':return pin(true)
 case 'unlock':case 'setpin':return checkPin(a==='setpin')
 case 'download':return saveFile('별빛점프-'+day()+'.txt',$('.rp').innerText,'text/plain;charset=utf-8')
 case 'export':{let {pin,salt,sheet,name,...safe}=data;return saveFile('starjump-'+day()+'.json',JSON.stringify({version:1,game:safe}),'application/json')}
-case 'limit':data.name=$('#nickname').value.trim().slice(0,5);data.limit=Math.min(120,Math.max(1,Math.round(+$('#limit').value)||20));save();render();return info('저장 완료',data.limit+'분이 지나면 휴식을 권합니다.')
+case 'limit':data.drawLimit=Number($('#drawLimit').value);data.name=$('#nickname').value.trim().slice(0,5);data.limit=Math.min(120,Math.max(1,Math.round(+$('#limit').value)||20));save();render();return info('저장 완료','하루 뽑기 '+data.drawLimit+'회 · 권장 시간 '+data.limit+'분')
 case 'builtin':return modal('기본 문제로 복원','불러온 문제표 대신 기본 299문제를 사용합니다. 학습 기록은 유지돼요.',btn('close','취소')+btn('resetsheet','복원','big'))
 case 'resetsheet':localStorage.removeItem(key+'.bank');loadBank(seedBank);data.sheet='';data.source='기본 문제';notice='';save();return render()
 case 'sample':{let rows=[["사용 여부","교과","주제","문제","정답","오답","힌트","영어 음성"],...seedBank.map(([s,t,...r])=>['사용',subs[s],names[s][t],...r])];return saveFile('StarJump.csv','\uFEFF'+rows.map(r=>r.map(c=>'"'+c.replaceAll('"','""')+'"').join(',')).join('\r\n'),'text/csv;charset=utf-8')}
 case 'applyCSV':try{if(pendingBank){acceptRows(pendingBank,'CSV · '+day(),'');data.subjects.fill(true);data.active.fill(true);save();pendingBank=null;notice='';render()}}catch{info('저장 실패','저장 공간을 확인해 주세요.')}return
-case 'restoreOK':Object.assign(data,backup);suit=data.suit;save();backup=null;tab=0;yearDays=1;return render()
+case 'restoreOK':const used=tally();Object.assign(data,backup);stats().draws=Math.max(used,tally());suit=data.suit;save();backup=null;tab=0;yearDays=1;return render()
 }
 })
 let backup
@@ -652,7 +1252,9 @@ let raw=JSON.parse(src),g=raw.game
 if(raw.version!==1||!g||!clothes[g.suit]||!Array.isArray(g.owned)||!Array.isArray(g.focus)||!Array.isArray(g.subjects)||!Array.isArray(g.active)||!g.days||!g.history||!g.stars)throw Error()
 const clean=v=>{if(typeof v==='string'&&/[<>&"']/.test(v))throw Error();if(v&&typeof v==='object')for(let [k,x] of Object.entries(v)){if(['__proto__','constructor','prototype'].includes(k)||/[<>&"']/.test(k))throw Error();clean(x)}}
 clean(g)
-backup=Object.fromEntries(['gems','win','stars','days','history','suit','owned','focus','combo'].map(k=>[k,g[k]]))
+if(!g.owned.every(i=>Number.isInteger(i)&&clothes[i])||!g.owned.includes(g.suit)||!Number.isSafeInteger(g.gems)||g.gems<0)throw Error()
+g.hats??=[];g.hat??=0;g.shards??=0;if(!Array.isArray(g.hats)||!g.hats.every(i=>Number.isInteger(i)&&i>0&&i<hats.length)||g.hat&&!g.hats.includes(g.hat)||!Number.isSafeInteger(g.shards)||g.shards<0)throw Error()
+backup=Object.fromEntries(['hat','hats','shards','gems','win','stars','days','history','suit','owned','focus','combo'].map(k=>[k,g[k]]))
 modal('기록 복원','이 기기의 학습 기록과 보상을 백업으로 바꿉니다.',btn('close','취소')+btn('restoreOK','복원','big'))
 }
 }catch{info('파일 확인','별빛 점프에서 사용하는 파일 형식인지 확인해 주세요.')}
@@ -660,8 +1262,10 @@ modal('기록 복원','이 기기의 학습 기록과 보상을 백업으로 바
 function flyStart(){round.hold=true;round.flight||=.01}
 stage.addEventListener('pointerdown',e=>{
 if(dialog||paused)return
+if(page===3)round.hold=true
 let a=e.target.closest('button')?.dataset.act
 if(page===3&&(!a||a==='jump')){e.preventDefault();jump()}
+if(page===4&&a==='power'&&!round.busy){e.preventDefault();round.press=performance.now();round.dragY=e.clientY;aimAt(round.i%4===2?1:null)}
 if(page===4&&a==='fly'){e.preventDefault();flyStart()}
 })
 for(let event of ['pointerup','pointercancel'])window.addEventListener(event,()=>{if(round)round.hold=false})
@@ -672,10 +1276,11 @@ if(![3,4].includes(page))return
 let k=e.code
 if(['ArrowUp','ArrowDown','Space','Digit1','Digit2','Escape','KeyP'].includes(k))e.preventDefault()
 if(k==='Escape'||k==='KeyP')return pause()
-if(page===3&&['Space','ArrowUp'].includes(k))jump()
-else if(page===4){if(k==='Space'&&round.i===3&&!isBoss())flyStart();else if(['Digit1','ArrowUp','Space'].includes(k))answer(0);else if(['Digit2','ArrowDown'].includes(k))answer(1)}
+if(page===3&&['Space','ArrowUp'].includes(k)){round.hold=true;jump()}
+else if(page===4){if(k==='Space'&&round.i===2&&!isBoss()){round.press=performance.now();aimAt(1)}else if(k==='Space'&&round.i===3&&!isBoss())flyStart();else if(['Digit1','ArrowUp','Space'].includes(k))answer(0);else if(['Digit2','ArrowDown'].includes(k))answer(1)}
 })
-window.addEventListener('keyup',e=>{if(round&&e.code==='Space')round.hold=false})
+window.addEventListener('keyup',e=>{if(round&&['Space','ArrowUp'].includes(e.code))round.hold=false})
+window.addEventListener('keyup',e=>{if(e.code==='Space')stopAim(false)})
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&[3,4].includes(page))pause();if(document.hidden&&page===8)changePage(1);music();save()})
 window.addEventListener('pagehide',save)
 render();requestAnimationFrame(frame)
